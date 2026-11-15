@@ -121,6 +121,7 @@ Lastly, we updated our Ansible playbook for future automation of k3d cluster set
 | Sprint 3 | Week 6 | [Sprint 3](https://docs.google.com/document/d/15DZgE2GE_X--YhF7GgfKfQlP69AeAfDqPXCMvig_A5o/edit?tab=t.0)| Lab 6 | 
 | Sprint 4 | Week 7 | [Sprint 4](https://docs.google.com/document/d/14RIXpQIhEpLZlmqdWa7Cgoe7aNiOFlgJlE6BGDXg2gQ/edit?tab=t.0#heading=h.5krs08qd5ud9)| Lab 7 | 
 | Sprint 4 | Week 8 | [Sprint 4](https://docs.google.com/document/d/1CogcPh87iZO-TxHJpWODKy0XHAYlg9g3YzIMFPQrhAY/edit?tab=t.0)| Lab 8 | 
+| Sprint 5 | Week 9 | [Sprint 5](https://docs.google.com/document/d/1P-bKz5P54iprmh2mg6cExDBpPSflPwgaV23OFkp11FE/edit?tab=t.0)| Lab 9 | 
 
 
 

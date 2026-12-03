@@ -1,0 +1,51 @@
+time="2026-12-03T17:53:09-06:00" level=warning msg="/home/koske113/INET-4031-LAB-01/week-2/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+NAME             IMAGE                COMMAND                  SERVICE   CREATED       STATUS                 PORTS
+week-2-db-1      postgres:15-alpine   "docker-entrypoint.s…"   db        13 days ago   Up 13 days (healthy)   5432/tcp
+week-2-flask-1   week-2-flask         "python3 app.py"         flask     13 days ago   Up 13 days (healthy)   5000/tcp
+week-2-nginx-1   nginx:alpine         "/docker-entrypoint.…"   nginx     13 days ago   Up 13 days             0.0.0.0:8092->80/tcp, [::]:8092->80/tcp
+{"status":"ok"}
+
+NAME     SERVERS   AGENTS   LOADBALANCER
+myapp    1/1       2/2      true
+team-5   1/1       2/2      true
+team1    1/1       2/2      true
+team2    1/1       2/2      true
+team3    0/1       2/2      true
+team6    1/1       2/2      true
+NAME                 STATUS   ROLES           AGE   VERSION
+k3d-myapp-agent-0    Ready    <none>          55d   v1.35.5+k3s1
+k3d-myapp-agent-1    Ready    <none>          55d   v1.35.5+k3s1
+k3d-myapp-server-0   Ready    control-plane   55d   v1.35.5+k3s1
+NAME                     READY   STATUS      RESTARTS      AGE
+db-5cc7d4cb67-2nvfx      0/1     Completed   0             48d
+db-5cc7d4cb67-8c4bf      0/1     Completed   0             48d
+db-5cc7d4cb67-xcgrr      0/1     Completed   1 (48d ago)   48d
+db-6d45d6594c-jknks      1/1     Running     1 (71m ago)   20d
+flask-749b9dcccf-6r2p4   1/1     Running     1 (71m ago)   20d
+flask-749b9dcccf-clqfh   1/1     Running     0             13d
+flask-749b9dcccf-gvlwp   1/1     Running     1 (71m ago)   20d
+nginx-6745b77df6-9h9hm   0/1     Completed   0             48d
+nginx-6745b77df6-frz77   0/1     Completed   0             48d
+nginx-6745b77df6-nk8pf   1/1     Running     7 (71m ago)   48d
+nginx-6745b77df6-pcqrb   0/1     Completed   0             48d
+NAME                                             READY   STATUS      RESTARTS      AGE
+prometheus-kube-state-metrics-798fb7d7b8-8kzv8   1/1     Running     4 (71m ago)   48d
+prometheus-server-54c89dbbb-b7j4c                0/2     Completed   0             48d
+prometheus-server-54c89dbbb-gzln5                0/2     Completed   0             48d
+prometheus-server-54c89dbbb-jq6lk                2/2     Running     8 (71m ago)   48d
+prometheus-server-54c89dbbb-l5fmk                0/2     Completed   0             48d
+NAME                        POD-SELECTOR   AGE
+allow-flask-to-postgres     app=db         34d
+allow-ingress-to-nginx      app=nginx      34d
+allow-nginx-to-flask        app=flask      34d
+allow-prometheus-to-flask   app=flask      31d
+default-deny-ingress        <none>         34d
+NAME        AGE
+flask-app   34d
+beta_kubernetes_io_arch=amd64 beta_kubernetes_io_instance_type=k3s beta_kubernetes_io_os=linux instance=k3d-myapp-agent-0 job=kubernetes-nodes-cadvisor kubernetes_io_arch=amd64 kubernetes_io_hostname=k3d-myapp-agent-0 kubernetes_io_os=linux metrics_path=/metrics/cadvisor node_kubernetes_io_instance_type=k3s -> 1
+instance=10.42.1.216:9153 job=kubernetes-service-endpoints k8s_app=kube-dns kubernetes_io_cluster_service=true kubernetes_io_name=CoreDNS namespace=kube-system node=k3d-myapp-agent-1 objectset_rio_cattle_io_hash=bce283298811743a0386ab510f2f67ef74240c57 service=kube-dns -> 1
+app_kubernetes_io_component=metrics app_kubernetes_io_instance=prometheus app_kubernetes_io_managed_by=Helm app_kubernetes_io_name=kube-state-metrics app_kubernetes_io_part_of=kube-state-metrics app_kubernetes_io_version=2.20.0 helm_sh_chart=kube-state-metrics-8.6.0 instance=10.42.0.141:8081 job=kubernetes-service-endpoints namespace=monitoring node=k3d-myapp-agent-0 service=prometheus-kube-state-metrics -> 1
+instance=localhost:9090 job=prometheus -> 1
+beta_kubernetes_io_arch=amd64 beta_kubernetes_io_instance_type=k3s beta_kubernetes_io_os=linux instance=k3d-myapp-agent-1 job=kubernetes-nodes-cadvisor kubernetes_io_arch=amd64 kubernetes_io_hostname=k3d-myapp-agent-1 kubernetes_io_os=linux metrics_path=/metrics/cadvisor node_kubernetes_io_instance_type=k3s -> 1
+beta_kubernetes_io_arch=amd64 beta_kubernetes_io_instance_type=k3s beta_kubernetes_io_os=linux instance=k3d-myapp-server-0 job=kubernetes-nodes-cadvisor kubernetes_io_arch=amd64 kubernetes_io_hostname=k3d-myapp-server-0 kubernetes_io_os=linux metrics_path=/metrics/cadvisor node_kubernetes_io_instance_type=k3s node_role_kubernetes_io_control_plane=true -> 1
+app_kubernetes_io_component=metrics app_kubernetes_io_instance=prometheus app_kubernetes_io_managed_by=Helm app_kubernetes_io_name=kube-state-metrics app_kubernetes_io_part_of=kube-state-metrics app_kubernetes_io_version=2.20.0 helm_sh_chart=kube-state-metrics-8.6.0 instance=10.42.0.141:8080 job=kubernetes-service-endpoints namespace=monitoring node=k3d-myapp-agent-0 service=prometheus-kube-state-metrics -> 1

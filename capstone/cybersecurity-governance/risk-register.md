@@ -25,3 +25,35 @@ RBAC and NetworkPolicy tests matched their expected results.
 Remaining risks require review before final acceptance.
 Risk acceptance must be documented and approved by the
 appropriate risk owner.
+
+## Remaining Finding Triage
+
+### Image Findings (R01)
+
+57 HIGH findings have no fixed version reported by Trivy.
+
+Treatment: Monitor upstream security updates and review
+findings when rebuilding the container image.
+
+Two HIGH findings have reported fixes:
+- jaraco.context: 6.1.0
+- wheel: 0.46.2
+
+Treatment: Evaluate dependency upgrades and compatibility
+before applying further remediation.
+
+### Configuration Findings (R09)
+
+Seven HIGH configuration findings remain across PostgreSQL,
+Nginx and Flask manifests.
+
+Treatment: Evaluate additional security context settings
+and read-only filesystem compatibility.
+
+Further remediation requires testing to avoid disrupting
+application availability.
+
+### Risk Acceptance
+
+Remaining findings are proposed for deferred remediation.
+Formal risk acceptance requires risk owner approval.

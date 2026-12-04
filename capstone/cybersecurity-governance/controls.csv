@@ -2,7 +2,7 @@ id,area,control,test,expected,status,evidence
 IMG-01,Image,No critical image vulnerabilities,Trivy image scan,Zero CRITICAL,Pass,evidence/trivy-image-after.json
 IMG-02,Image,Reduce HIGH and CRITICAL vulnerabilities,Compare before and after scans,Reduction of at least one,Pass,evidence/trivy-image-before.json; evidence/trivy-image-after.json
 IMG-03,Image,No embedded secrets,Trivy image secret scan,Zero detected secrets,Pass,evidence/trivy-image-after.json
-REP-01,Repository,No unresolved repository secrets,Gitleaks full history scan,Zero unresolved,Pending,evidence/gitleaks-report.json
+REP-01,Repository,No unresolved repository secrets,Gitleaks full history scan,Zero unresolved,Pass,evidence/gitleaks-report.json
 WL-01,Workload,Run container as non-root,Inspect security context and runtime UID,UID 1000,Pass,evidence/workload-security.txt
 WL-02,Workload,Prevent privilege escalation,Inspect security context,false,Pass,evidence/workload-security.txt
 WL-03,Workload,Drop Linux capabilities,Inspect security context,Drop ALL,Pass,evidence/workload-security.txt

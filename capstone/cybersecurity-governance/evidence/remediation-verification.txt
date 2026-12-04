@@ -1,0 +1,18 @@
+NAME    READY   UP-TO-DATE   AVAILABLE   AGE
+flask   3/3     3            3           55d
+NAME                     READY   STATUS    RESTARTS   AGE
+flask-5d9996c6bf-68mwq   1/1     Running   0          2m7s
+flask-5d9996c6bf-d6h6q   1/1     Running   0          2m4s
+flask-5d9996c6bf-m5dnq   1/1     Running   0          2m6s
+week-2-flask:team4-remediated-v2
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    16  100    16    0     0   4000      0 --:--:-- --:--:-- --:--:--  4000
+HTTP/1.1 200 OK
+Server: nginx/1.31.8
+Date: Fri, 04 Dec 2026 00:58:05 GMT
+Content-Type: application/json
+Content-Length: 16
+Connection: keep-alive
+
+{"status":"ok"}

@@ -126,3 +126,26 @@ Lastly, we updated our Ansible playbook for future automation of k3d cluster set
 
 
 
+
+## Cybersecurity and Governance Capstone
+
+### How to Run This
+
+Follow the prerequisites and deployment instructions in the
+[Runbook](capstone/cybersecurity-governance/RUNBOOK.md).
+
+Collect security evidence:
+
+    cd capstone/cybersecurity-governance
+    time ./collect-evidence.sh
+
+### Security Improvements
+
+- Image vulnerabilities reduced from 130 to 59.
+- Manifest findings reduced from 53 to 41.
+- Eight RBAC checks passed.
+- Four network tests matched expectations.
+- Partial evidence collection completed in 17.34 seconds.
+
+Full repository secrets scanning and clean rebuild
+validation remain pending.

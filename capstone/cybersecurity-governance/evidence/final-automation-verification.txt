@@ -1,0 +1,37 @@
+Security Evidence Collection
+Fri Dec  4 01:45:48 AM UTC 2026
+nodes: exit code 0
+pods: exit code 0
+deployment: exit code 0
+networkpolicies: exit code 0
+workload-identity: exit code 0
+trivy-image: exit code 0
+trivy-manifests: exit code 0
+kube-score: exit code 1
+checkov-manifests: exit code 1
+checkov-infrastructure: exit code 1
+gitleaks: exit code 0
+health: exit code 0
+Elapsed time: 16 seconds
+Runtime target: PASS
+===== RBAC RESULTS =====
+flask-app get configmaps | Expected: yes | Actual: yes | PASS
+flask-app list configmaps | Expected: yes | Actual: yes | PASS
+flask-app get secrets | Expected: no | Actual: no | PASS
+flask-app delete configmaps | Expected: no | Actual: no | PASS
+flask-app create pods | Expected: no | Actual: no | PASS
+default get configmaps | Expected: no | Actual: no | PASS
+default get secrets | Expected: no | Actual: no | PASS
+default create pods | Expected: no | Actual: no | PASS
+===== NETWORK RESULTS =====
+NP01: Flask to database - Expected ALLOWED
+Connected
+Exit code: 0
+NP02: Nginx to database - Expected BLOCKED
+command terminated with exit code 1
+Exit code: 1
+NP03: Database to Flask - Expected BLOCKED
+command terminated with exit code 1
+Exit code: 1
+NP04: Nginx to Flask - Expected ALLOWED
+Exit code: 0

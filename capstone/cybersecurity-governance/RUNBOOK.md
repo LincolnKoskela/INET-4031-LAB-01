@@ -68,3 +68,12 @@ Never commit exposed credentials or unreviewed reports.
 
 The existing environment has been validated.
 A complete fresh-environment rebuild remains pending.
+
+## Confirmed Team Repository
+
+For full-history repository scanning:
+
+    export TEAM_REPO_REMOTE="git@github.com:LincolnKoskela/INET-4031-LAB-01.git"
+    time ./collect-evidence.sh
+
+Verified complete execution time: 16.458 seconds.

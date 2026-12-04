@@ -66,7 +66,7 @@ run_check checkov-infrastructure "$CHECKOV" -d infrastructure/ --compact
 # Repository secrets scan
 if [ -n "${TEAM_REPO_REMOTE:-}" ] &&
    [ "$(git remote get-url origin)" = "$TEAM_REPO_REMOTE" ]; then
-    run_check gitleaks gitleaks git --redact=100 \
+    run_check gitleaks gitleaks git --redact=100 --log-opts="--all" \
         --report-format json \
         --report-path "$OUT/gitleaks-report.json" .
 else

@@ -14,5 +14,5 @@ RB-02,RBAC,Enforce least-privilege permissions,Run eight authorization checks,Al
 NET-01,Network,Default-deny ingress,Inspect NetworkPolicy,Default deny configured,Pass,evidence/networkpolicy-inspection.txt
 NET-02,Network,Restrict database access,Test Flask and Nginx connectivity,Only authorized connection succeeds,Pass,evidence/netpol-tests.txt
 NET-03,Network,Restrict direct Flask access,Test database and Nginx connectivity,Only authorized connection succeeds,Pass,evidence/netpol-tests.txt
-PROC-01,Process,Maintain reproducible security evidence,Execute automated evidence script,Complete within five minutes,Pending,Pending
+PROC-01,Process,Maintain reproducible security evidence,Execute automated evidence script,Complete within five minutes,Pass,evidence/final-automation-verification.txt
 PROC-02,Process,Require reviewed changes through pull requests,Verify team repository branch protection,Required PR and CI checks,Pending,Pending

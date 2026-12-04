@@ -3,10 +3,10 @@
   "Trivy": {
     "Version": "0.76.2"
   },
-  "ReportID": "01a23e80-6e34-7551-b9c9-240a317b71b2",
-  "CreatedAt": "2026-12-03T18:42:13.940353482-06:00",
-  "ArtifactID": "sha256:6cb16dd24b375a172631bbf71cff20ea0d82dd97158c56e093743ffc8b6e636b",
-  "ArtifactName": "week-2-flask:team4-remediated",
+  "ReportID": "01a23e8b-cb2a-7e26-9497-fed399aca4c6",
+  "CreatedAt": "2026-12-03T18:54:38.634932017-06:00",
+  "ArtifactID": "sha256:7c0ae7e3279081d725e3d69676412d8b64f15845fed361ec793cd19deca12248",
+  "ArtifactName": "week-2-flask:team4-remediated-v2",
   "ArtifactType": "container_image",
   "Metadata": {
     "Size": 205010432,
@@ -14,7 +14,7 @@
       "Family": "debian",
       "Name": "13.8"
     },
-    "ImageID": "sha256:22e66d8bb507b3cd48e398612fd93075bd4b8f27f1c0f81d56c75a8f05aff1e6",
+    "ImageID": "sha256:cc5da35ef4acfad1ed9a78655dae135adc10477a29b5dbb8079a7db71c30374a",
     "DiffIDs": [
       "sha256:a6dc765193a52cbaede3c93a9ff48b9540948dd0774bbe7031fcb5847606f9ac",
       "sha256:a5c84380b3657bb723a1f71fa963f1e3a3f01e2c6bcba12e3b9a0d336158c7a9",
@@ -23,20 +23,20 @@
       "sha256:13ccc2155b66b0762125c03aa9510b052d084370892469c09f8f22b1b39c9f8e",
       "sha256:f71793721df39343b079f004e83a4ba3ea0e094c04f2695568592a8be9d65092",
       "sha256:e96769bde43121f9f64598474395397084d821f478b63a543301a1b93a067d88",
-      "sha256:bbbbfaa3000c0c699aae2d2c8db215bc8bc99f4b126335f38f8ad26c424280d7",
-      "sha256:b5fcee881bd54f95f70a50fe8ef98016ad9363df83e37ad8468468bc2727b758",
-      "sha256:ae05f657c5ea7267b1bc1e2ed837eea91226c9e23455e493bf8ac7d3f5621c29"
+      "sha256:23f1dd2b452ca315b709ec33813c5e97b78ba0dc37df219184bb7399253cc92f",
+      "sha256:67523b5e1ac18261b61404ec490d8cac2c34fada51c10bf7cb1c2319960f87e8",
+      "sha256:6a085538720ac0f28f08faeb50b4a916a308cbd8446eaf50aabb987b093097e7"
     ],
     "RepoTags": [
-      "week-2-flask:team4-remediated"
+      "week-2-flask:team4-remediated-v2"
     ],
     "RepoDigests": [
-      "week-2-flask@sha256:22e66d8bb507b3cd48e398612fd93075bd4b8f27f1c0f81d56c75a8f05aff1e6"
+      "week-2-flask@sha256:cc5da35ef4acfad1ed9a78655dae135adc10477a29b5dbb8079a7db71c30374a"
     ],
-    "Reference": "week-2-flask:team4-remediated",
+    "Reference": "week-2-flask:team4-remediated-v2",
     "ImageConfig": {
       "architecture": "amd64",
-      "created": "2026-12-03T18:41:13.213779772-06:00",
+      "created": "2026-12-03T18:52:22.392935779-06:00",
       "history": [
         {
           "created": "2026-09-18T00:00:00Z",
@@ -110,40 +110,40 @@
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-04T00:41:07Z",
-          "created_by": "COPY requirements.txt . # buildkit",
+          "created": "2026-12-04T00:52:16Z",
+          "created_by": "COPY --chmod=644 requirements.txt . # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-04T00:41:13Z",
+          "created": "2026-12-04T00:52:22Z",
           "created_by": "RUN /bin/sh -c pip install --no-cache-dir -r requirements.txt # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-04T00:41:13Z",
-          "created_by": "COPY app.py seed.py ./ # buildkit",
+          "created": "2026-12-04T00:52:22Z",
+          "created_by": "COPY --chmod=644 app.py seed.py ./ # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-04T00:41:13Z",
+          "created": "2026-12-04T00:52:22Z",
           "created_by": "ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-04T00:41:13Z",
+          "created": "2026-12-04T00:52:22Z",
           "created_by": "USER appuser",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-04T00:41:13Z",
+          "created": "2026-12-04T00:52:22Z",
           "created_by": "EXPOSE 5000/tcp",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-04T00:41:13Z",
+          "created": "2026-12-04T00:52:22Z",
           "created_by": "CMD [\"python3\" \"app.py\"]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
@@ -160,9 +160,9 @@
           "sha256:13ccc2155b66b0762125c03aa9510b052d084370892469c09f8f22b1b39c9f8e",
           "sha256:f71793721df39343b079f004e83a4ba3ea0e094c04f2695568592a8be9d65092",
           "sha256:e96769bde43121f9f64598474395397084d821f478b63a543301a1b93a067d88",
-          "sha256:bbbbfaa3000c0c699aae2d2c8db215bc8bc99f4b126335f38f8ad26c424280d7",
-          "sha256:b5fcee881bd54f95f70a50fe8ef98016ad9363df83e37ad8468468bc2727b758",
-          "sha256:ae05f657c5ea7267b1bc1e2ed837eea91226c9e23455e493bf8ac7d3f5621c29"
+          "sha256:23f1dd2b452ca315b709ec33813c5e97b78ba0dc37df219184bb7399253cc92f",
+          "sha256:67523b5e1ac18261b61404ec490d8cac2c34fada51c10bf7cb1c2319960f87e8",
+          "sha256:6a085538720ac0f28f08faeb50b4a916a308cbd8446eaf50aabb987b093097e7"
         ]
       },
       "config": {
@@ -225,24 +225,24 @@
       },
       {
         "Size": 2560,
-        "Digest": "sha256:98a15623b00af6795607c26668375dfd98ab6dce714c35838dbc4efb7503178a",
-        "DiffID": "sha256:bbbbfaa3000c0c699aae2d2c8db215bc8bc99f4b126335f38f8ad26c424280d7"
+        "Digest": "sha256:88d636e9fe3180a54fe62ddbda3941508f52d2a6346e5744514d31cabd56c4fa",
+        "DiffID": "sha256:23f1dd2b452ca315b709ec33813c5e97b78ba0dc37df219184bb7399253cc92f"
       },
       {
         "Size": 24850944,
-        "Digest": "sha256:1daf4ae9d6938c703c073f5e2300a7d8d03928b6930b1ce8ec1cb109e2f99b90",
-        "DiffID": "sha256:b5fcee881bd54f95f70a50fe8ef98016ad9363df83e37ad8468468bc2727b758"
+        "Digest": "sha256:b958e97e93d29de7baeca12a2cf49a29d6b20c43002b69010c4c53e13c22f341",
+        "DiffID": "sha256:67523b5e1ac18261b61404ec490d8cac2c34fada51c10bf7cb1c2319960f87e8"
       },
       {
         "Size": 7680,
-        "Digest": "sha256:58d4b5a86a1dfe4b3b20fcb4bc595ac5035aa804165d8ca92b47fa14a3ef177a",
-        "DiffID": "sha256:ae05f657c5ea7267b1bc1e2ed837eea91226c9e23455e493bf8ac7d3f5621c29"
+        "Digest": "sha256:bd8932ba777d796be718165b709d5da80a2255e29f02d33f2098ba0db13ce777",
+        "DiffID": "sha256:6a085538720ac0f28f08faeb50b4a916a308cbd8446eaf50aabb987b093097e7"
       }
     ]
   },
   "Results": [
     {
-      "Target": "week-2-flask:team4-remediated (debian 13.8)",
+      "Target": "week-2-flask:team4-remediated-v2 (debian 13.8)",
       "Class": "os-pkgs",
       "Type": "debian",
       "Packages": [
@@ -8938,7 +8938,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:598b256bf2601c6edb2d12e0cb5ff18b61752a93d8957d9e32a4c71029394042",
+          "Fingerprint": "sha256:89ead664fe9a70cfbd00bd88a570d51bd386dce7af7c77b7d493ebf904920151",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "HIGH",
@@ -9022,7 +9022,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:dc6182ba5df394cbe14b59a261e0c8cb51b0ca495bbad182212fc09e96784a02",
+          "Fingerprint": "sha256:bccde5457590564a57e28ac9acc1d554b86e797146e26b8b4ab61d449c879335",
           "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
           "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
           "Severity": "HIGH",
@@ -9103,7 +9103,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:295d1968258eca684d73062c7f6e66f362d12f472f87975572d94150d679969e",
+          "Fingerprint": "sha256:4324e16d0df3224c622a90df22cd53e05e65e03c57cd60e81d07ea7b72bf6329",
           "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
           "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
           "Severity": "HIGH",
@@ -9153,7 +9153,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:e6de04b39c408f06b9a74c090bf2a092c1a106f60d0683ffa1267e0dc09dcee4",
+          "Fingerprint": "sha256:e2e1198df6bc9c0d50da493902c985be4330e9014242b28a5aa8fa9377f89b20",
           "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
           "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
           "Severity": "HIGH",
@@ -9231,7 +9231,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:98dce78a53567fa3d4163c04aafd74fc90aeafb9972f80714b5354bfd5c3f43d",
+          "Fingerprint": "sha256:b4030f4d3deb9528dee2628cca0c5d711a24d3340581e7cc0f21ac91236366e7",
           "Title": "curl: curl: SSH host verification bypass when using schemeless URLs with SFTP/SCP",
           "Description": "When a user invokes curl using a schemeless URL combined with\n`--proto-default` sftp (or scp), a disconnect occurs between the tool layer\nand libcurl. The tool layer incorrectly infers the URL scheme, which\nerroneously bypasses the initialization of critical SSH security options like\nCURLOPT_SSH_HOST_PUBLIC_KEY_SHA256 and CURLOPT_SSH_KNOWNHOSTS. Conversely, the\nlibcurl runtime successfully honors CURLOPT_DEFAULT_PROTOCOL and establishes\nthe connection via SFTP/SCP as specified. Because the tool layer skipped the\nsecurity configuration, these SSH host verification options are silently\nomitted, causing curl to connect to an unverified SSH remote host without\nthrowing an error.",
           "Severity": "HIGH",
@@ -9363,7 +9363,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:93df1521a15a0ee0b75308473ca639fc7f07e96a85ce2c38d44c544b01725b83",
+          "Fingerprint": "sha256:ea03bfd52d9285dfcc0c77717fa19da4206a150601fdf0135a8acef7a05841f4",
           "Title": "curl: libcurl: Unauthorized connection reuse due to a logical error",
           "Description": "libcurl might in some circumstances reuse the wrong connection when asked to\ndo Negotiate-authenticated ones, even when they are set to use different\n\"services\".\n\nlibcurl features a pool of recent connections so that subsequent requests can\nreuse an existing connection to avoid overhead.\n\nWhen reusing a connection a range of criteria must be met. Due to a logical\nerror in the code, a request that was issued by an application could\nwrongfully reuse an existing connection to the same server that was\nauthenticated using different services.",
           "Severity": "HIGH",
@@ -9441,7 +9441,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:af8138bb3b8f1d6405c254455f258efd9fc1bd975ed5e0bd2fc12b366e282719",
+          "Fingerprint": "sha256:57f366d85a953fa942bc27d8736fc31f86e1e4df14b058651deda9c8535a9b94",
           "Title": "acl: Symlink traversal privilege escalation via libacl functions",
           "Description": "acl before version 2.4.0 contains a symlink traversal vulnerability in the libacl pathname-based functions acl_get_file(), acl_set_file(), acl_extended_file(), and acl_delete_def_file() that allows local attackers to escalate privileges by replacing any pathname component with a symbolic link. Attackers who control any component of a pathname processed by a privileged caller can redirect ACL read or write operations to arbitrary files or directories, enabling unauthorized manipulation of access control lists and local privilege escalation.",
           "Severity": "HIGH",
@@ -9520,7 +9520,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:5386ec7cce91ed0389141af444c5f8dd0c64cc993c4c26e227245c80f6a95d16",
+          "Fingerprint": "sha256:30322c0a145d0634a748dc45b5c30bd96a316c76603fead063a4396de8d22536",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "HIGH",
@@ -9604,7 +9604,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:60fa2e3a821fc866bc769cfd6246113acd231f71685ed15c6355aaa0a8f54c95",
+          "Fingerprint": "sha256:025b29d7dc85aeeb6a73a3b17e53921c08d88900d43b33aeeced3207bd048828",
           "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
           "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
           "Severity": "HIGH",
@@ -9685,7 +9685,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:2f4a5ad9ee95fe3af4c5c2857d8747ac4cf4a69150e2d16507e17d99e13159b0",
+          "Fingerprint": "sha256:629ea5bf27cc74a35080a3ed58747af7027557becf4a0987238f4f21c34a9bba",
           "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
           "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
           "Severity": "HIGH",
@@ -9735,7 +9735,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:3e574535ab08d688083980e83370ebd8599cdd292b3fbbd11c33bc791bbbb4c0",
+          "Fingerprint": "sha256:9fefcd2a7605e2b639f0efc7afdf03b0614b81212a1c3447679d7c1ea8416f37",
           "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
           "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
           "Severity": "HIGH",
@@ -9813,7 +9813,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:6605d6fe81724d2312c856022cd1e86bd6c04f74ab6c451a0c1ce9da051370b8",
+          "Fingerprint": "sha256:30c1b7fc1678b32714a66846c56ede88dffc04552bcb75d92885ceef2b8128f0",
           "Title": "curl: curl: SSH host verification bypass when using schemeless URLs with SFTP/SCP",
           "Description": "When a user invokes curl using a schemeless URL combined with\n`--proto-default` sftp (or scp), a disconnect occurs between the tool layer\nand libcurl. The tool layer incorrectly infers the URL scheme, which\nerroneously bypasses the initialization of critical SSH security options like\nCURLOPT_SSH_HOST_PUBLIC_KEY_SHA256 and CURLOPT_SSH_KNOWNHOSTS. Conversely, the\nlibcurl runtime successfully honors CURLOPT_DEFAULT_PROTOCOL and establishes\nthe connection via SFTP/SCP as specified. Because the tool layer skipped the\nsecurity configuration, these SSH host verification options are silently\nomitted, causing curl to connect to an unverified SSH remote host without\nthrowing an error.",
           "Severity": "HIGH",
@@ -9945,7 +9945,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:d138b30c8084473610ef4901b91e195bfe7167ff9e1821e8ada2382a18d376ec",
+          "Fingerprint": "sha256:1167eb7e12e8f336f9e8037555a8728ab53e254f6938e388600d5123854cc4c7",
           "Title": "curl: libcurl: Unauthorized connection reuse due to a logical error",
           "Description": "libcurl might in some circumstances reuse the wrong connection when asked to\ndo Negotiate-authenticated ones, even when they are set to use different\n\"services\".\n\nlibcurl features a pool of recent connections so that subsequent requests can\nreuse an existing connection to avoid overhead.\n\nWhen reusing a connection a range of criteria must be met. Due to a logical\nerror in the code, a request that was issued by an application could\nwrongfully reuse an existing connection to the same server that was\nauthenticated using different services.",
           "Severity": "HIGH",
@@ -10023,7 +10023,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:31a451db1471b624baa487a54626ec2e00543bba83c0b189e70395a03ccd4c11",
+          "Fingerprint": "sha256:e4e171ec50a80224cda39e2848944612360ff0ab8256e770ff76cd84c7c2d88d",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "HIGH",
@@ -10107,7 +10107,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:c1a4074a870a24cb9cc4535c18ec713489a6eb24cc2ac57aa9f8d494dd669718",
+          "Fingerprint": "sha256:1628c45d514bc9f56547675b9eb5c6a5076767fbd65c3db1c228c4562fe1aa79",
           "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
           "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
           "Severity": "HIGH",
@@ -10188,7 +10188,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:7e4cb65b1e5eece12c2b55b88b913254c8bbbdc79d7fd65a4e077a77b7f76ad2",
+          "Fingerprint": "sha256:ac1fda6d334ba98c50c7652d3a1f5648d21171a10cc1c1b40ab6c5723973f796",
           "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
           "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
           "Severity": "HIGH",
@@ -10238,7 +10238,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:5fb0c04c291821a50e04f5d8e5932b98a31a9b5cc03d64e984dd11300fed7952",
+          "Fingerprint": "sha256:c90549bee8d3f4465c89ddd00a188f2f9e196322506b350dd391db106dfdb22a",
           "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
           "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
           "Severity": "HIGH",
@@ -10316,7 +10316,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:9404b387c87a3639cf4b5e433c9cba14e828c294a56e9879e807c3082083693f",
+          "Fingerprint": "sha256:1150e4d44e381e25424f873fd9e130425bd763212628d2bbc0d316ebfebb93b4",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "HIGH",
@@ -10400,7 +10400,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:2022f21cc383851dfe9061b52a5781b57ca32601bdb9ea2f13c4ebb929a8faa0",
+          "Fingerprint": "sha256:08e93455a218ba06e67ecbc440044716a58a32e27c3e7cbc22cea81726f70860",
           "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
           "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
           "Severity": "HIGH",
@@ -10481,7 +10481,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:08f2c6fafd8f20b9f9767465c95922d4238479177647cd8bad07a20f9d829d03",
+          "Fingerprint": "sha256:3f70eae5a106740a087d40e9529c67c7dcbad91c8144def6d97c221978598de8",
           "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
           "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
           "Severity": "HIGH",
@@ -10531,7 +10531,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:d4ce20f649bffa38eb3d90018ec911272e073c955789718fb4b28565bfcf0a5f",
+          "Fingerprint": "sha256:9126987a6c607cb5ebc3d0b5be0367b84e82403d0d5a1a96a65af196307b80ed",
           "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
           "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
           "Severity": "HIGH",
@@ -10610,7 +10610,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:351dfc5932476649e55d353b0fd592adf6680346f50ca9e8e1986b20a372e661",
+          "Fingerprint": "sha256:a06079e6a377385ab186c29c55c100c55c3a3d3673b3e0eb1f043caef09f552d",
           "Title": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
           "Description": "The infocmp command-line tool in ncurses before 6.5-20251213 has a stack-based buffer overflow in analyze_string in progs/infocmp.c.",
           "Severity": "HIGH",
@@ -10692,7 +10692,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:b6e85aa10f5a0d482b9b69d02e26f8775fdb4335b130feba2495bad325f026c5",
+          "Fingerprint": "sha256:24d6bf0d697862a402d7c7e60f95c75e1457e01f8e2b3b2d4d101fb44a3f6259",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "HIGH",
@@ -10776,7 +10776,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:4022339040261861e35695687c2b9903631b47b477eb9d35ec3610817aaff641",
+          "Fingerprint": "sha256:7cd35a73a8c03f0417af0d7bbdadb0e435873168325b879d1ce8857fb125d16f",
           "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
           "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
           "Severity": "HIGH",
@@ -10857,7 +10857,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:6e6a3245cc21e5155f54893d09dca437f6555499678a9b744bd015f88f08cfd3",
+          "Fingerprint": "sha256:b3a6917bcd9379b17af486e7e18cef6c59cebdd7f449c3d7c82124bcd1bad2fb",
           "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
           "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
           "Severity": "HIGH",
@@ -10907,7 +10907,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:ea04cb8bc845708fcf8ac593e4c2b2839e90d7e82d339301a628f4194792f6d4",
+          "Fingerprint": "sha256:0df45b414a0a78d3a84b53058375061cc707d5bfcfc2a7168d24518abfec773d",
           "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
           "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
           "Severity": "HIGH",
@@ -10985,7 +10985,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:25aed4875e40b83762a24988c36a8330b5caa6b8a80377851bda176787864033",
+          "Fingerprint": "sha256:c8834af2459088d77656e172dd48d926eb3d87e3bc2e136e27d388b6d0e20b9a",
           "Title": "sqlite: sqlite: Denial of service via heap-based buffer overflow in FTS5",
           "Description": "SQLite before 3.54.0 built with FTS5 contains a heap buffer overflow in fts5MergeRowidLists() that undersizes the output buffer when merging detail=none prefix doclists. Attackers who can populate a detail=none FTS5 table with negative rowids and run a prefix MATCH query can write past the allocation, corrupting heap memory and crashing the process.",
           "Severity": "HIGH",
@@ -11084,7 +11084,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:9be7f80fedb3169ac6e3f8bd251b5bb3835a66312ae483791f8d74c9a2d88cba",
+          "Fingerprint": "sha256:62803538523893cfd91e47aef2213358644ed460ed46f5a87bdf59a6c8221216",
           "Title": "sqlite: sqlite: Arbitrary code execution via corrupted FTS5 index",
           "Description": "SQLite before 3.54.0 built with FTS5 contains a heap buffer overflow in fts5DoSecureDelete() that allows attackers to write past the leaf page buffer via crafted footer key offsets. Attackers can supply a database file with a corrupted FTS5 index that, when deleted from with secure-delete enabled, corrupts heap memory and crashes the application.",
           "Severity": "HIGH",
@@ -11184,7 +11184,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:ef86ddef8a5cd4cc634f00078b52417216422632202ff28cc577758f91760273",
+          "Fingerprint": "sha256:dc7e6dbd9ee00d77a627fa27667999c053566683f616cba302539cd27cbec088",
           "Title": "sqlite: sqlite: Arbitrary code execution via crafted session changesets",
           "Description": "SQLite before 3.54.0 built with the session extension contains a heap buffer overflow vulnerability in sqlite3changeset_apply() that allows attackers to corrupt heap memory by supplying crafted changesets. Attackers can repeat a table name in a second changeset block with a larger column count, causing sessionUpdateFind() to memset past the undersized aUpdateMask allocation.",
           "Severity": "HIGH",
@@ -11282,7 +11282,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:d7a4ad57e2df911a493da65104bd9e4cc3faf27674cd85358df24c48a911458b",
+          "Fingerprint": "sha256:44abdd9ea85b13b52f74ca7564392a1699f05a5ca17ab23fc550fbf54be0aff8",
           "Title": "openssl: OpenSSL: Denial of Service via unbounded QUIC frame queueing",
           "Description": "Issue summary: The QUIC stack queues a RETIRE_CONNECTION_ID frame also for\nretransmitted NEW_CONNECTION_ID frames. This allows a remote malicious\nQUIC stack to queue an unlimited number of RETIRE_CONNECTION_ID frames.\n\nImpact summary: A malicious remote QUIC peer can trigger an out-of-memory\ncondition causing a Denial of Service.\n\nCWE: CWE-770: Allocation of Resources Without Limits or Throttling\n\nDescription: The earlier fix for CVE-2026-84784 was not complete. It\nfailed to ignore retransmissions of the NEW_CONNECTION_ID frame. The QUIC\nimplementation created and inserted a RETIRE_CONNECTION_ID frame for every\nretransmitted NEW_CONNECTION_ID frame it received and there was no limit\non how many RETIRE_CONNECTION_ID frames were queued.\n\nThis issue allows a malicious remote QUIC stack to trigger an unbounded\nallocation of memory and eventually an out-of-memory (OOM) condition.\n\nFIPS impact: no\nThe FIPS module is not affected as the QUIC implementation is outside the\nOpenSSL FIPS module boundary.",
           "Severity": "HIGH",
@@ -11340,7 +11340,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:0dafe49d0de19e68c7fa59ef69dbf6f0cbef14cf368f34479da2c302ead43b12",
+          "Fingerprint": "sha256:3f87136a2f40fe96c4cb599933192d795a3e855de564df8058d3e8d0ec8c6670",
           "Title": "openssl: openssl: Denial of Service via memory leak in QUIC stream handling",
           "Description": "Issue summary: A QUIC server that rejects a stream opened by the peer may\nretain that stream's state for the lifetime of the connection if the peer\nresets the stream before the rejection is signalled, even though the peer's\nstream credit is returned.\n\nImpact summary: A remote client that completes a QUIC handshake can repeatedly\nopen and reset streams, causing server memory to grow without bound until the\nprocess runs out of memory and every connection on it is lost. This is a\nDenial of Service.\n\nCWE: CWE-401: Missing Release of Memory after Effective Lifetime\n\nDescription: QUIC servers track each stream the peer opens. When the incoming\nstream policy rejects a stream, OpenSSL schedules a STOP_SENDING frame, marks\nthe stream deleted and returns the peer's stream credit. A deleted stream is\ncollected only once its receive part is fully drained, which for a rejected\nstream means the STOP_SENDING has been acknowledged. If the peer sends\nRESET_STREAM first, the reset cancels the pending STOP_SENDING, so it is never\nsent or acknowledged and the stream is never collected.\n\nThe default configuration reaches this path. Once a connection has a default\nstream, meaning the application has read from or written to the connection as\nthe tutorial server does, the effective incoming stream policy rejects streams\nthe application does not accept. Applications that set the REJECT policy\nexplicitly are affected too.\n\nEach retained stream costs about 300 bytes, and the peer's stream credit\nwindow paces how quickly they accumulate. A client that keeps the connection\nopen and keeps opening and resetting streams grows server memory without\nbound. The severity is Low because growth is slow, needs a long-lived\nconnection, and causes no memory corruption or disclosure.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
           "Severity": "HIGH",
@@ -11397,7 +11397,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:b2b1845f0193cadfba8fc769d41122d32cc449473948c80fe15a461e1dc3a1ac",
+          "Fingerprint": "sha256:d56a76a48f77c13b7550fbc61cb7cc1076a88486d8312634ffb91c67b07738bd",
           "Title": "systemd: systemd-homed: Local privilege escalation via missing home-record signature verification",
           "Description": "systemd-homed contains a local privilege escalation bug via arbitrary system group addition to a local, logged in, homed-managed user",
           "Severity": "HIGH",
@@ -11448,7 +11448,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:c5497589efc3ffb711d2311685947983f91f86b8e284270121cd6b5d449bb53b",
+          "Fingerprint": "sha256:283912fbc80d4a7708858ea8b2ce043f2a703e522e12d0ebfb047140efb8a73a",
           "Title": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
           "Description": "The infocmp command-line tool in ncurses before 6.5-20251213 has a stack-based buffer overflow in analyze_string in progs/infocmp.c.",
           "Severity": "HIGH",
@@ -11530,7 +11530,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:c5999925858b419b6a42e8fe7426f03f354a62ffea1090018a48055add34b5a1",
+          "Fingerprint": "sha256:318af843a30106471ddce2368fb888f17a923632f6f289693bb05ed3bf67a6f8",
           "Title": "systemd: systemd-homed: Local privilege escalation via missing home-record signature verification",
           "Description": "systemd-homed contains a local privilege escalation bug via arbitrary system group addition to a local, logged in, homed-managed user",
           "Severity": "HIGH",
@@ -11580,7 +11580,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:f6569e278892ca1da8ff0cd3972606ba0455399fabb2d8bb06fc29f2f5f32f84",
+          "Fingerprint": "sha256:e288f3b291139959fbabded6660a65dfc43ce5f29629963dfc6cff1ba2bec37a",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "HIGH",
@@ -11664,7 +11664,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:377c45ba1c06b615d74d194c6f294c6b1164424136d1f7ec9a2dcc87724e3fd8",
+          "Fingerprint": "sha256:150235bff6e561fc99223cb30d0864266cd825f1cf272ecf8eb5eddbcdf08127",
           "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
           "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
           "Severity": "HIGH",
@@ -11745,7 +11745,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:8743ea8d82b7f6718bc732b16de47480c8bfad8591bf64dbc206ae7d16ee871c",
+          "Fingerprint": "sha256:d7051f4acd67af7691c899c1f131c2515bd5542492fd2437e1def6e8d61144df",
           "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
           "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
           "Severity": "HIGH",
@@ -11795,7 +11795,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:915df9509f6c54eb1e84b8c759ab73005175493ba04fcff3786ddd7246fdf50b",
+          "Fingerprint": "sha256:9d836de08e9aa524f6998451987eb24e5b9ee42d0206318683512a1167bcc217",
           "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
           "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
           "Severity": "HIGH",
@@ -11873,7 +11873,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:608fb3761d2d94c92e9edbd8f373af3804db7e8b522633250c7616b8d5f2ff86",
+          "Fingerprint": "sha256:d65741f7e321672ac6262a14762002f26597edddfd259dde4adff92596dc4b57",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "HIGH",
@@ -11957,7 +11957,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:d4fccc83a8a6ee66c1a6e2ae70736aa81f7c49411fd5576cb22652b4c2435962",
+          "Fingerprint": "sha256:d3837fc4abfe4a0c130ea9f277844490351744e41fcc25dfdea1f51514022562",
           "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
           "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
           "Severity": "HIGH",
@@ -12038,7 +12038,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:b30b10d956e19aa700a2468c54760281478042d9344a51239d1ba49ca973c6dd",
+          "Fingerprint": "sha256:d40b6f332fcb4c4a48cc8f4250aa8aab88515ac6894701ad256fdcdbced251a6",
           "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
           "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
           "Severity": "HIGH",
@@ -12088,7 +12088,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:eb21534e4b2c92cbb39ff64e88ba8f22f71d5b321ca8e56ed1b2b5f605a9e4ff",
+          "Fingerprint": "sha256:20c1112e12e85334c55d8cb8fe67e65d7159bf29cfbeb1695ff01b972c05dde0",
           "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
           "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
           "Severity": "HIGH",
@@ -12166,7 +12166,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:a22c14c93778ce60f94d64fa0a7837e8f3338fff9ac250fc7dee986d03af6c14",
+          "Fingerprint": "sha256:2577901be31f00c52fe303652e880ef65e90e4de33799b9b6d6277ad9a7a3839",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "HIGH",
@@ -12250,7 +12250,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:570a9a2a61c8c253c090a1bad6f436c7d8f6b65912a8424a701f51be252a9f42",
+          "Fingerprint": "sha256:048285bc8bbe843a05c88889815219831a558d3496008525a7ec0efdf1fd97a4",
           "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
           "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
           "Severity": "HIGH",
@@ -12331,7 +12331,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:eac58b4e77e8259e61a5190b1c9a82eb02c5663be6c6ba5017de463c8759ef5f",
+          "Fingerprint": "sha256:050cd713f6fb7d17712f1ca9e4f62f16bc7c5966de9db6b4f7a263689ca9c67a",
           "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
           "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
           "Severity": "HIGH",
@@ -12381,7 +12381,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:a0d05b8ece7e5fac413c6a883ba00bf3977fc8021cb866b00c66c2b4751ba52a",
+          "Fingerprint": "sha256:f2d43529b15452b89d70218c2d6ec7ca5f48c7a0d687a45a2f724e9d354208bc",
           "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
           "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
           "Severity": "HIGH",
@@ -12460,7 +12460,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:0f4fa816f6bc4c87a79324ec31aa040e8368f34a336f1576b789447e4f1ed9a7",
+          "Fingerprint": "sha256:bd73e4d86a138d685f65090ec19c12e652d9b337d9b1ce7a0f8ed3d9910f15a2",
           "Title": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
           "Description": "The infocmp command-line tool in ncurses before 6.5-20251213 has a stack-based buffer overflow in analyze_string in progs/infocmp.c.",
           "Severity": "HIGH",
@@ -12543,7 +12543,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:4d904801ba2811b1db882d446372c69a33650cafabe577239d57a3ae23d510fd",
+          "Fingerprint": "sha256:9653d59da874e4515d451b099fa46b1503e6969a8f136dd43c2e18f369937385",
           "Title": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
           "Description": "The infocmp command-line tool in ncurses before 6.5-20251213 has a stack-based buffer overflow in analyze_string in progs/infocmp.c.",
           "Severity": "HIGH",
@@ -12625,7 +12625,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:1f72f7e09af9dad2ada34d49488f338a025200df5015cd11c6b79f9d7fa56f3c",
+          "Fingerprint": "sha256:e9ddaef7a683007a7420f7c8bd58ca29ce67891a60a5492bdeaf00340f76192e",
           "Title": "openssl: OpenSSL: Denial of Service via unbounded QUIC frame queueing",
           "Description": "Issue summary: The QUIC stack queues a RETIRE_CONNECTION_ID frame also for\nretransmitted NEW_CONNECTION_ID frames. This allows a remote malicious\nQUIC stack to queue an unlimited number of RETIRE_CONNECTION_ID frames.\n\nImpact summary: A malicious remote QUIC peer can trigger an out-of-memory\ncondition causing a Denial of Service.\n\nCWE: CWE-770: Allocation of Resources Without Limits or Throttling\n\nDescription: The earlier fix for CVE-2026-84784 was not complete. It\nfailed to ignore retransmissions of the NEW_CONNECTION_ID frame. The QUIC\nimplementation created and inserted a RETIRE_CONNECTION_ID frame for every\nretransmitted NEW_CONNECTION_ID frame it received and there was no limit\non how many RETIRE_CONNECTION_ID frames were queued.\n\nThis issue allows a malicious remote QUIC stack to trigger an unbounded\nallocation of memory and eventually an out-of-memory (OOM) condition.\n\nFIPS impact: no\nThe FIPS module is not affected as the QUIC implementation is outside the\nOpenSSL FIPS module boundary.",
           "Severity": "HIGH",
@@ -12683,7 +12683,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:d79d57bac3bbf1b5ce396b650ad137caa7e6ef076da4ddd8483af936d4ec30c9",
+          "Fingerprint": "sha256:4692ead6be41343b600d17db73a8bc8aecc8b0322bfea421e482d96c2b8b899c",
           "Title": "openssl: openssl: Denial of Service via memory leak in QUIC stream handling",
           "Description": "Issue summary: A QUIC server that rejects a stream opened by the peer may\nretain that stream's state for the lifetime of the connection if the peer\nresets the stream before the rejection is signalled, even though the peer's\nstream credit is returned.\n\nImpact summary: A remote client that completes a QUIC handshake can repeatedly\nopen and reset streams, causing server memory to grow without bound until the\nprocess runs out of memory and every connection on it is lost. This is a\nDenial of Service.\n\nCWE: CWE-401: Missing Release of Memory after Effective Lifetime\n\nDescription: QUIC servers track each stream the peer opens. When the incoming\nstream policy rejects a stream, OpenSSL schedules a STOP_SENDING frame, marks\nthe stream deleted and returns the peer's stream credit. A deleted stream is\ncollected only once its receive part is fully drained, which for a rejected\nstream means the STOP_SENDING has been acknowledged. If the peer sends\nRESET_STREAM first, the reset cancels the pending STOP_SENDING, so it is never\nsent or acknowledged and the stream is never collected.\n\nThe default configuration reaches this path. Once a connection has a default\nstream, meaning the application has read from or written to the connection as\nthe tutorial server does, the effective incoming stream policy rejects streams\nthe application does not accept. Applications that set the REJECT policy\nexplicitly are affected too.\n\nEach retained stream costs about 300 bytes, and the peer's stream credit\nwindow paces how quickly they accumulate. A client that keeps the connection\nopen and keeps opening and resetting streams grows server memory without\nbound. The severity is Low because growth is slow, needs a long-lived\nconnection, and causes no memory corruption or disclosure.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
           "Severity": "HIGH",
@@ -12740,7 +12740,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:02b27d44c1dd8dc5b9a9237dcac6cc986b2927c062fcc74b6f7cc678816b4a96",
+          "Fingerprint": "sha256:5913919dbe605edbbeea89ab15a25ba4df027a74cbbf629bc0ec623bba570479",
           "Title": "openssl: OpenSSL: Denial of Service via unbounded QUIC frame queueing",
           "Description": "Issue summary: The QUIC stack queues a RETIRE_CONNECTION_ID frame also for\nretransmitted NEW_CONNECTION_ID frames. This allows a remote malicious\nQUIC stack to queue an unlimited number of RETIRE_CONNECTION_ID frames.\n\nImpact summary: A malicious remote QUIC peer can trigger an out-of-memory\ncondition causing a Denial of Service.\n\nCWE: CWE-770: Allocation of Resources Without Limits or Throttling\n\nDescription: The earlier fix for CVE-2026-84784 was not complete. It\nfailed to ignore retransmissions of the NEW_CONNECTION_ID frame. The QUIC\nimplementation created and inserted a RETIRE_CONNECTION_ID frame for every\nretransmitted NEW_CONNECTION_ID frame it received and there was no limit\non how many RETIRE_CONNECTION_ID frames were queued.\n\nThis issue allows a malicious remote QUIC stack to trigger an unbounded\nallocation of memory and eventually an out-of-memory (OOM) condition.\n\nFIPS impact: no\nThe FIPS module is not affected as the QUIC implementation is outside the\nOpenSSL FIPS module boundary.",
           "Severity": "HIGH",
@@ -12798,7 +12798,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:894619f3334f21f0ef0468a35c218984a067917f1ea6fdc2e476326a4039e2df",
+          "Fingerprint": "sha256:e5b081833a3aeb0432fd5dd3e6d9363a7fc492f33ffd37402a106fd2190d91ca",
           "Title": "openssl: openssl: Denial of Service via memory leak in QUIC stream handling",
           "Description": "Issue summary: A QUIC server that rejects a stream opened by the peer may\nretain that stream's state for the lifetime of the connection if the peer\nresets the stream before the rejection is signalled, even though the peer's\nstream credit is returned.\n\nImpact summary: A remote client that completes a QUIC handshake can repeatedly\nopen and reset streams, causing server memory to grow without bound until the\nprocess runs out of memory and every connection on it is lost. This is a\nDenial of Service.\n\nCWE: CWE-401: Missing Release of Memory after Effective Lifetime\n\nDescription: QUIC servers track each stream the peer opens. When the incoming\nstream policy rejects a stream, OpenSSL schedules a STOP_SENDING frame, marks\nthe stream deleted and returns the peer's stream credit. A deleted stream is\ncollected only once its receive part is fully drained, which for a rejected\nstream means the STOP_SENDING has been acknowledged. If the peer sends\nRESET_STREAM first, the reset cancels the pending STOP_SENDING, so it is never\nsent or acknowledged and the stream is never collected.\n\nThe default configuration reaches this path. Once a connection has a default\nstream, meaning the application has read from or written to the connection as\nthe tutorial server does, the effective incoming stream policy rejects streams\nthe application does not accept. Applications that set the REJECT policy\nexplicitly are affected too.\n\nEach retained stream costs about 300 bytes, and the peer's stream credit\nwindow paces how quickly they accumulate. A client that keeps the connection\nopen and keeps opening and resetting streams grows server memory without\nbound. The severity is Low because growth is slow, needs a long-lived\nconnection, and causes no memory corruption or disclosure.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
           "Severity": "HIGH",
@@ -12856,7 +12856,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:628766c05050f82778abd442d626c13a06b9ca18b8604290528e7eba3d7ea3fe",
+          "Fingerprint": "sha256:1bebea4fac4ed51a91768109b088e6dc69ed0b898ff0bc79c1caa4711b29e55d",
           "Title": "perl-Archive-Tar: perl-Archive-Tar: Denial of Service via crafted tar header with large entry size",
           "Description": "Archive::Tar versions before 3.10 for Perl allow memory exhaustion via attacker controlled entry size field in tar header.\n\n_read_tar() reads each entry's payload with $handle-\u003eread($$data, $block), where $block is derived from the entry's 12-byte size field in the tar header with no upper bound on that value.\n\nA crafted header declaring a multi-gigabyte size causes Perl to allocate a scalar of that size.",
           "Severity": "HIGH",
@@ -12925,7 +12925,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:f7c69290f8e8d640184cd31bd6895bbc33d49a911ce6911781ca19023cc78b34",
+          "Fingerprint": "sha256:048099043ee4b56343584daa74c5a2d77ae237f96174c3643a88c95856bd0728",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "HIGH",
@@ -13009,7 +13009,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:da4eac1e924f9ba53a8a8750cb94c9d5b4132da2be43ae9b04ac256186186414",
+          "Fingerprint": "sha256:601e90044f4f431ce1feb46ab9f62cb3b3a3ddefdc089695449d4175b02fe6e1",
           "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
           "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
           "Severity": "HIGH",
@@ -13090,7 +13090,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:70d314a689c658348e6c485db07a49def8e8ddd95a3c1f49580bc7e4fa8cb133",
+          "Fingerprint": "sha256:0b81136742958da636440c0140c8b478870db54eef721563045d555f88ba1631",
           "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
           "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
           "Severity": "HIGH",
@@ -13140,7 +13140,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:da020bd50c96b7621ba596a204bc6c1e2f9400f753e40672199df4f9b781eb93",
+          "Fingerprint": "sha256:5cbb5bb196adeaf1d903c3816c152cb50b178e7c2f7ee88a68f2855be51fc9fa",
           "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
           "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
           "Severity": "HIGH",
@@ -13216,8 +13216,8 @@
             "BSD-3-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:1daf4ae9d6938c703c073f5e2300a7d8d03928b6930b1ce8ec1cb109e2f99b90",
-            "DiffID": "sha256:b5fcee881bd54f95f70a50fe8ef98016ad9363df83e37ad8468468bc2727b758"
+            "Digest": "sha256:b958e97e93d29de7baeca12a2cf49a29d6b20c43002b69010c4c53e13c22f341",
+            "DiffID": "sha256:67523b5e1ac18261b61404ec490d8cac2c34fada51c10bf7cb1c2319960f87e8"
           },
           "FilePath": "usr/local/lib/python3.11/site-packages/flask-3.0.3.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -13233,8 +13233,8 @@
             "BSD-3-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:1daf4ae9d6938c703c073f5e2300a7d8d03928b6930b1ce8ec1cb109e2f99b90",
-            "DiffID": "sha256:b5fcee881bd54f95f70a50fe8ef98016ad9363df83e37ad8468468bc2727b758"
+            "Digest": "sha256:b958e97e93d29de7baeca12a2cf49a29d6b20c43002b69010c4c53e13c22f341",
+            "DiffID": "sha256:67523b5e1ac18261b61404ec490d8cac2c34fada51c10bf7cb1c2319960f87e8"
           },
           "FilePath": "usr/local/lib/python3.11/site-packages/jinja2-3.1.6.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -13250,8 +13250,8 @@
             "BSD-3-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:1daf4ae9d6938c703c073f5e2300a7d8d03928b6930b1ce8ec1cb109e2f99b90",
-            "DiffID": "sha256:b5fcee881bd54f95f70a50fe8ef98016ad9363df83e37ad8468468bc2727b758"
+            "Digest": "sha256:b958e97e93d29de7baeca12a2cf49a29d6b20c43002b69010c4c53e13c22f341",
+            "DiffID": "sha256:67523b5e1ac18261b61404ec490d8cac2c34fada51c10bf7cb1c2319960f87e8"
           },
           "FilePath": "usr/local/lib/python3.11/site-packages/markupsafe-3.0.4.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -13267,8 +13267,8 @@
             "BSD-3-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:1daf4ae9d6938c703c073f5e2300a7d8d03928b6930b1ce8ec1cb109e2f99b90",
-            "DiffID": "sha256:b5fcee881bd54f95f70a50fe8ef98016ad9363df83e37ad8468468bc2727b758"
+            "Digest": "sha256:b958e97e93d29de7baeca12a2cf49a29d6b20c43002b69010c4c53e13c22f341",
+            "DiffID": "sha256:67523b5e1ac18261b61404ec490d8cac2c34fada51c10bf7cb1c2319960f87e8"
           },
           "FilePath": "usr/local/lib/python3.11/site-packages/werkzeug-3.1.9.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -13318,8 +13318,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:1daf4ae9d6938c703c073f5e2300a7d8d03928b6930b1ce8ec1cb109e2f99b90",
-            "DiffID": "sha256:b5fcee881bd54f95f70a50fe8ef98016ad9363df83e37ad8468468bc2727b758"
+            "Digest": "sha256:b958e97e93d29de7baeca12a2cf49a29d6b20c43002b69010c4c53e13c22f341",
+            "DiffID": "sha256:67523b5e1ac18261b61404ec490d8cac2c34fada51c10bf7cb1c2319960f87e8"
           },
           "FilePath": "usr/local/lib/python3.11/site-packages/blinker-1.9.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -13335,8 +13335,8 @@
             "BSD-3-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:1daf4ae9d6938c703c073f5e2300a7d8d03928b6930b1ce8ec1cb109e2f99b90",
-            "DiffID": "sha256:b5fcee881bd54f95f70a50fe8ef98016ad9363df83e37ad8468468bc2727b758"
+            "Digest": "sha256:b958e97e93d29de7baeca12a2cf49a29d6b20c43002b69010c4c53e13c22f341",
+            "DiffID": "sha256:67523b5e1ac18261b61404ec490d8cac2c34fada51c10bf7cb1c2319960f87e8"
           },
           "FilePath": "usr/local/lib/python3.11/site-packages/click-8.5.1.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -13386,8 +13386,8 @@
             "BSD-3-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:1daf4ae9d6938c703c073f5e2300a7d8d03928b6930b1ce8ec1cb109e2f99b90",
-            "DiffID": "sha256:b5fcee881bd54f95f70a50fe8ef98016ad9363df83e37ad8468468bc2727b758"
+            "Digest": "sha256:b958e97e93d29de7baeca12a2cf49a29d6b20c43002b69010c4c53e13c22f341",
+            "DiffID": "sha256:67523b5e1ac18261b61404ec490d8cac2c34fada51c10bf7cb1c2319960f87e8"
           },
           "FilePath": "usr/local/lib/python3.11/site-packages/itsdangerous-2.2.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -13557,8 +13557,8 @@
             "Apache-2.0 AND BSD-2-Clause"
           ],
           "Layer": {
-            "Digest": "sha256:1daf4ae9d6938c703c073f5e2300a7d8d03928b6930b1ce8ec1cb109e2f99b90",
-            "DiffID": "sha256:b5fcee881bd54f95f70a50fe8ef98016ad9363df83e37ad8468468bc2727b758"
+            "Digest": "sha256:b958e97e93d29de7baeca12a2cf49a29d6b20c43002b69010c4c53e13c22f341",
+            "DiffID": "sha256:67523b5e1ac18261b61404ec490d8cac2c34fada51c10bf7cb1c2319960f87e8"
           },
           "FilePath": "usr/local/lib/python3.11/site-packages/prometheus_client-0.26.0.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -13574,8 +13574,8 @@
             "MIT"
           ],
           "Layer": {
-            "Digest": "sha256:1daf4ae9d6938c703c073f5e2300a7d8d03928b6930b1ce8ec1cb109e2f99b90",
-            "DiffID": "sha256:b5fcee881bd54f95f70a50fe8ef98016ad9363df83e37ad8468468bc2727b758"
+            "Digest": "sha256:b958e97e93d29de7baeca12a2cf49a29d6b20c43002b69010c4c53e13c22f341",
+            "DiffID": "sha256:67523b5e1ac18261b61404ec490d8cac2c34fada51c10bf7cb1c2319960f87e8"
           },
           "FilePath": "usr/local/lib/python3.11/site-packages/prometheus_flask_exporter-0.23.1.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -13591,8 +13591,8 @@
             "LGPL-2.1-only"
           ],
           "Layer": {
-            "Digest": "sha256:1daf4ae9d6938c703c073f5e2300a7d8d03928b6930b1ce8ec1cb109e2f99b90",
-            "DiffID": "sha256:b5fcee881bd54f95f70a50fe8ef98016ad9363df83e37ad8468468bc2727b758"
+            "Digest": "sha256:b958e97e93d29de7baeca12a2cf49a29d6b20c43002b69010c4c53e13c22f341",
+            "DiffID": "sha256:67523b5e1ac18261b61404ec490d8cac2c34fada51c10bf7cb1c2319960f87e8"
           },
           "FilePath": "usr/local/lib/python3.11/site-packages/psycopg2_binary-2.9.9.dist-info/METADATA",
           "AnalyzedBy": "python-pkg"
@@ -13740,7 +13740,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:557681615fb3796d628472ba21eb1b436f05030f8125922bafa62707f8d01e0c",
+          "Fingerprint": "sha256:9f0d8d34236f967905dac1da03a435692c224de0e39e808f1337741d5a8916e8",
           "Title": "jaraco.context: jaraco.context: Path traversal via malicious tar archives",
           "Description": "jaraco.context, an open-source software package that provides some useful decorators and context managers, has a Zip Slip path traversal vulnerability in the `jaraco.context.tarball()` function starting in version 5.2.0 and prior to version 6.1.0. The vulnerability may allow attackers to extract files outside the intended extraction directory when malicious tar archives are processed. The strip_first_component filter splits the path on the first `/` and extracts the second component, while allowing `../` sequences. Paths like `dummy_dir/../../etc/passwd` become `../../etc/passwd`. Note that this suffers from a nested tarball attack as well with multi-level tar files such as `dummy_dir/inner.tar.gz`, where the inner.tar.gz includes a traversal `dummy_dir/../../config/.env` that also gets translated to `../../config/.env`. Version 6.1.0 contains a patch for the issue.",
           "Severity": "HIGH",
@@ -13802,7 +13802,7 @@
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:42c3580dd9cddeb2adcfd98a4eec0d81b986f13b3f3439a2be84ab130f7e23ec",
+          "Fingerprint": "sha256:82f09bf0c6e1e3446b6a6c55a34eecb155a870e36bb1362c3c89ca44dd76c3a9",
           "Title": "wheel: wheel: Privilege Escalation or Arbitrary Code Execution via malicious wheel file unpacking",
           "Description": "wheel is a command line tool for manipulating Python wheel files, as defined in PEP 427. In versions 0.40.0 through 0.46.1, the unpack function is vulnerable to file permission modification through mishandling of file permissions after extraction. The logic blindly trusts the filename from the archive header for the chmod operation, even though the extraction process itself might have sanitized the path. Attackers can craft a malicious wheel file that, when unpacked, changes the permissions of critical system files (e.g., /etc/passwd, SSH keys, config files), allowing for Privilege Escalation or arbitrary code execution by modifying now-writable scripts. This issue has been fixed in version 0.46.2.",
           "Severity": "HIGH",

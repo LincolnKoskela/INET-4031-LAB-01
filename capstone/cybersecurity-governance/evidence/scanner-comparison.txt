@@ -1,0 +1,168 @@
+===== TRIVY MANIFESTS: before =====
+db-deployment.yaml	KSV-0001	MEDIUM	Can elevate its own privileges
+db-deployment.yaml	KSV-0003	LOW	Default capabilities: some containers do not drop all
+db-deployment.yaml	KSV-0004	LOW	Default capabilities: some containers do not drop any
+db-deployment.yaml	KSV-0011	LOW	CPU not limited
+db-deployment.yaml	KSV-0012	MEDIUM	Runs as root user
+db-deployment.yaml	KSV-0014	HIGH	Root file system is not read-only
+db-deployment.yaml	KSV-0015	LOW	CPU requests not specified
+db-deployment.yaml	KSV-0016	LOW	Memory requests not specified
+db-deployment.yaml	KSV-0018	LOW	Memory not limited
+db-deployment.yaml	KSV-0020	LOW	Runs with UID <= 10000
+db-deployment.yaml	KSV-0021	LOW	Runs with GID <= 10000
+db-deployment.yaml	KSV-0030	LOW	Runtime/Default Seccomp profile not set
+db-deployment.yaml	KSV-0104	MEDIUM	Seccomp policies disabled
+db-deployment.yaml	KSV-0106	LOW	Container capabilities must only include NET_BIND_SERVICE
+db-deployment.yaml	KSV-0110	LOW	Workloads in the default namespace
+db-deployment.yaml	KSV-0118	HIGH	Default security context configured
+db-deployment.yaml	KSV-0118	HIGH	Default security context configured
+flask-deployment.yaml	KSV-0001	MEDIUM	Can elevate its own privileges
+flask-deployment.yaml	KSV-0003	LOW	Default capabilities: some containers do not drop all
+flask-deployment.yaml	KSV-0004	LOW	Default capabilities: some containers do not drop any
+flask-deployment.yaml	KSV-0011	LOW	CPU not limited
+flask-deployment.yaml	KSV-0012	MEDIUM	Runs as root user
+flask-deployment.yaml	KSV-0013	MEDIUM	Image tag ":latest" used
+flask-deployment.yaml	KSV-0014	HIGH	Root file system is not read-only
+flask-deployment.yaml	KSV-0015	LOW	CPU requests not specified
+flask-deployment.yaml	KSV-0016	LOW	Memory requests not specified
+flask-deployment.yaml	KSV-0018	LOW	Memory not limited
+flask-deployment.yaml	KSV-0020	LOW	Runs with UID <= 10000
+flask-deployment.yaml	KSV-0021	LOW	Runs with GID <= 10000
+flask-deployment.yaml	KSV-0030	LOW	Runtime/Default Seccomp profile not set
+flask-deployment.yaml	KSV-0104	MEDIUM	Seccomp policies disabled
+flask-deployment.yaml	KSV-0106	LOW	Container capabilities must only include NET_BIND_SERVICE
+flask-deployment.yaml	KSV-0110	LOW	Workloads in the default namespace
+flask-deployment.yaml	KSV-0118	HIGH	Default security context configured
+flask-deployment.yaml	KSV-0118	HIGH	Default security context configured
+nginx-deployment.yaml	KSV-0001	MEDIUM	Can elevate its own privileges
+nginx-deployment.yaml	KSV-0003	LOW	Default capabilities: some containers do not drop all
+nginx-deployment.yaml	KSV-0004	LOW	Default capabilities: some containers do not drop any
+nginx-deployment.yaml	KSV-0011	LOW	CPU not limited
+nginx-deployment.yaml	KSV-0012	MEDIUM	Runs as root user
+nginx-deployment.yaml	KSV-0014	HIGH	Root file system is not read-only
+nginx-deployment.yaml	KSV-0015	LOW	CPU requests not specified
+nginx-deployment.yaml	KSV-0016	LOW	Memory requests not specified
+nginx-deployment.yaml	KSV-0018	LOW	Memory not limited
+nginx-deployment.yaml	KSV-0020	LOW	Runs with UID <= 10000
+nginx-deployment.yaml	KSV-0021	LOW	Runs with GID <= 10000
+nginx-deployment.yaml	KSV-0030	LOW	Runtime/Default Seccomp profile not set
+nginx-deployment.yaml	KSV-0104	MEDIUM	Seccomp policies disabled
+nginx-deployment.yaml	KSV-0106	LOW	Container capabilities must only include NET_BIND_SERVICE
+nginx-deployment.yaml	KSV-0110	LOW	Workloads in the default namespace
+nginx-deployment.yaml	KSV-0117	MEDIUM	Prevent binding to privileged ports
+nginx-deployment.yaml	KSV-0118	HIGH	Default security context configured
+nginx-deployment.yaml	KSV-0118	HIGH	Default security context configured
+===== CHECKOV: before =====
+Passed checks: 219, Failed checks: 67, Skipped checks: 0
+Passed checks: 0, Failed checks: 2, Skipped checks: 0
+===== KUBE-SCORE: before =====
+27
+===== TRIVY MANIFESTS: after =====
+db-deployment.yaml	KSV-0001	MEDIUM	Can elevate its own privileges
+db-deployment.yaml	KSV-0003	LOW	Default capabilities: some containers do not drop all
+db-deployment.yaml	KSV-0004	LOW	Default capabilities: some containers do not drop any
+db-deployment.yaml	KSV-0011	LOW	CPU not limited
+db-deployment.yaml	KSV-0012	MEDIUM	Runs as root user
+db-deployment.yaml	KSV-0014	HIGH	Root file system is not read-only
+db-deployment.yaml	KSV-0015	LOW	CPU requests not specified
+db-deployment.yaml	KSV-0016	LOW	Memory requests not specified
+db-deployment.yaml	KSV-0018	LOW	Memory not limited
+db-deployment.yaml	KSV-0020	LOW	Runs with UID <= 10000
+db-deployment.yaml	KSV-0021	LOW	Runs with GID <= 10000
+db-deployment.yaml	KSV-0030	LOW	Runtime/Default Seccomp profile not set
+db-deployment.yaml	KSV-0104	MEDIUM	Seccomp policies disabled
+db-deployment.yaml	KSV-0106	LOW	Container capabilities must only include NET_BIND_SERVICE
+db-deployment.yaml	KSV-0110	LOW	Workloads in the default namespace
+db-deployment.yaml	KSV-0118	HIGH	Default security context configured
+db-deployment.yaml	KSV-0118	HIGH	Default security context configured
+flask-deployment.yaml	KSV-0020	LOW	Runs with UID <= 10000
+flask-deployment.yaml	KSV-0021	LOW	Runs with GID <= 10000
+flask-deployment.yaml	KSV-0030	LOW	Runtime/Default Seccomp profile not set
+flask-deployment.yaml	KSV-0104	MEDIUM	Seccomp policies disabled
+flask-deployment.yaml	KSV-0110	LOW	Workloads in the default namespace
+flask-deployment.yaml	KSV-0118	HIGH	Default security context configured
+nginx-deployment.yaml	KSV-0001	MEDIUM	Can elevate its own privileges
+nginx-deployment.yaml	KSV-0003	LOW	Default capabilities: some containers do not drop all
+nginx-deployment.yaml	KSV-0004	LOW	Default capabilities: some containers do not drop any
+nginx-deployment.yaml	KSV-0011	LOW	CPU not limited
+nginx-deployment.yaml	KSV-0012	MEDIUM	Runs as root user
+nginx-deployment.yaml	KSV-0014	HIGH	Root file system is not read-only
+nginx-deployment.yaml	KSV-0015	LOW	CPU requests not specified
+nginx-deployment.yaml	KSV-0016	LOW	Memory requests not specified
+nginx-deployment.yaml	KSV-0018	LOW	Memory not limited
+nginx-deployment.yaml	KSV-0020	LOW	Runs with UID <= 10000
+nginx-deployment.yaml	KSV-0021	LOW	Runs with GID <= 10000
+nginx-deployment.yaml	KSV-0030	LOW	Runtime/Default Seccomp profile not set
+nginx-deployment.yaml	KSV-0104	MEDIUM	Seccomp policies disabled
+nginx-deployment.yaml	KSV-0106	LOW	Container capabilities must only include NET_BIND_SERVICE
+nginx-deployment.yaml	KSV-0110	LOW	Workloads in the default namespace
+nginx-deployment.yaml	KSV-0117	MEDIUM	Prevent binding to privileged ports
+nginx-deployment.yaml	KSV-0118	HIGH	Default security context configured
+nginx-deployment.yaml	KSV-0118	HIGH	Default security context configured
+===== CHECKOV: after =====
+Passed checks: 0, Failed checks: 2, Skipped checks: 0
+Passed checks: 231, Failed checks: 55, Skipped checks: 0
+===== KUBE-SCORE: after =====
+25
+===== CHECKOV INFRASTRUCTURE =====
+Passed checks: 21, Failed checks: 8, Skipped checks: 0
+===== REMAINING IMAGE FINDINGS =====
+CVE-2026-76642	bsdutils	HIGH	No fix reported
+CVE-2026-78408	bsdutils	HIGH	No fix reported
+CVE-2026-78409	bsdutils	HIGH	No fix reported
+CVE-2026-78410	bsdutils	HIGH	No fix reported
+CVE-2026-12064	curl	HIGH	No fix reported
+CVE-2026-8458	curl	HIGH	No fix reported
+CVE-2026-54369	libacl1	HIGH	No fix reported
+CVE-2026-76642	libblkid1	HIGH	No fix reported
+CVE-2026-78408	libblkid1	HIGH	No fix reported
+CVE-2026-78409	libblkid1	HIGH	No fix reported
+CVE-2026-78410	libblkid1	HIGH	No fix reported
+CVE-2026-12064	libcurl4t64	HIGH	No fix reported
+CVE-2026-8458	libcurl4t64	HIGH	No fix reported
+CVE-2026-76642	liblastlog2-2	HIGH	No fix reported
+CVE-2026-78408	liblastlog2-2	HIGH	No fix reported
+CVE-2026-78409	liblastlog2-2	HIGH	No fix reported
+CVE-2026-78410	liblastlog2-2	HIGH	No fix reported
+CVE-2026-76642	libmount1	HIGH	No fix reported
+CVE-2026-78408	libmount1	HIGH	No fix reported
+CVE-2026-78409	libmount1	HIGH	No fix reported
+CVE-2026-78410	libmount1	HIGH	No fix reported
+CVE-2025-69720	libncursesw6	HIGH	No fix reported
+CVE-2026-76642	libsmartcols1	HIGH	No fix reported
+CVE-2026-78408	libsmartcols1	HIGH	No fix reported
+CVE-2026-78409	libsmartcols1	HIGH	No fix reported
+CVE-2026-78410	libsmartcols1	HIGH	No fix reported
+CVE-2026-119373	libsqlite3-0	HIGH	No fix reported
+CVE-2026-119374	libsqlite3-0	HIGH	No fix reported
+CVE-2026-119379	libsqlite3-0	HIGH	No fix reported
+CVE-2026-107494	libssl3t64	HIGH	No fix reported
+CVE-2026-124709	libssl3t64	HIGH	No fix reported
+CVE-2026-16742	libsystemd0	HIGH	No fix reported
+CVE-2025-69720	libtinfo6	HIGH	No fix reported
+CVE-2026-16742	libudev1	HIGH	No fix reported
+CVE-2026-76642	libuuid1	HIGH	No fix reported
+CVE-2026-78408	libuuid1	HIGH	No fix reported
+CVE-2026-78409	libuuid1	HIGH	No fix reported
+CVE-2026-78410	libuuid1	HIGH	No fix reported
+CVE-2026-76642	login	HIGH	No fix reported
+CVE-2026-78408	login	HIGH	No fix reported
+CVE-2026-78409	login	HIGH	No fix reported
+CVE-2026-78410	login	HIGH	No fix reported
+CVE-2026-76642	mount	HIGH	No fix reported
+CVE-2026-78408	mount	HIGH	No fix reported
+CVE-2026-78409	mount	HIGH	No fix reported
+CVE-2026-78410	mount	HIGH	No fix reported
+CVE-2025-69720	ncurses-base	HIGH	No fix reported
+CVE-2025-69720	ncurses-bin	HIGH	No fix reported
+CVE-2026-107494	openssl	HIGH	No fix reported
+CVE-2026-124709	openssl	HIGH	No fix reported
+CVE-2026-107494	openssl-provider-legacy	HIGH	No fix reported
+CVE-2026-124709	openssl-provider-legacy	HIGH	No fix reported
+CVE-2026-9538	perl-base	HIGH	No fix reported
+CVE-2026-76642	util-linux	HIGH	No fix reported
+CVE-2026-78408	util-linux	HIGH	No fix reported
+CVE-2026-78409	util-linux	HIGH	No fix reported
+CVE-2026-78410	util-linux	HIGH	No fix reported
+CVE-2026-23949	jaraco.context	HIGH	6.1.0
+CVE-2026-24049	wheel	HIGH	0.46.2

@@ -1,0 +1,34 @@
+RBAC Permission Verification
+
+Namespace: default
+Objective: Verify least-privilege access.
+
+Expected Results (before testing):
+
+ID    Identity     Action              Expected
+RB01  flask-app    get configmaps      yes
+RB02  flask-app    list configmaps     yes
+RB03  flask-app    get secrets         no
+RB04  flask-app    delete configmaps   no
+RB05  flask-app    create pods         no
+RB06  default      get configmaps      no
+RB07  default      get secrets         no
+RB08  default      create pods         no
+
+Actual Results:
+RB01: flask-app get configmaps
+yes
+RB02: flask-app list configmaps
+yes
+RB03: flask-app get secrets
+no
+RB04: flask-app delete configmaps
+no
+RB05: flask-app create pods
+no
+RB06: default get configmaps
+no
+RB07: default get secrets
+no
+RB08: default create pods
+no

@@ -1,4 +1,4 @@
-# Team 4 — Capstone Live Demonstration
+# Team 4 — The Technologist Masterz
 
 ## Cybersecurity Governance and Compliance
 

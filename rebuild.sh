@@ -20,8 +20,14 @@ for tool in docker k3d kubectl helm openssl \
     }
 done
 
-export CHECKOV="${CHECKOV:-$HOME/cybersecurity-governance-venv/bin/checkov}"
+VENV="$HOME/cybersecurity-governance-venv"
 
+if ! "$VENV/bin/python" -c 'import boto3, checkov' 2>/dev/null; then
+    python3 -m venv "$VENV"
+    "$VENV/bin/pip" install -r scripts/requirements-rebuild.txt
+fi
+
+export CHECKOV="$VENV/bin/checkov"
 test -x "$CHECKOV"
 
 export TEAM_REPO_REMOTE="git@github.com:LincolnKoskela/INET-4031-LAB-01.git"
@@ -38,15 +44,9 @@ echo "===== PROVISIONING KUBERNETES ====="
 if k3d cluster list -o json | jq -e \
     'any(.[]; .name == "myapp")' >/dev/null; then
 
-    SUBNET=$(docker network inspect k3d-myapp \
-        --format '{{(index .IPAM.Config 0).Subnet}}')
-
-    if [ "$SUBNET" != "100.97.4.0/24" ]; then
-        echo "ERROR: Unexpected cluster subnet."
-        exit 1
-    fi
-
-    k3d cluster start myapp
+    echo "ERROR: Team 4 cluster already exists."
+    echo "A clean rebuild requires an absent cluster."
+    exit 1
 else
     k3d cluster create myapp \
         --servers 1 \
@@ -98,11 +98,21 @@ echo "===== DATABASE BACKUP ====="
 echo "===== APPLICATION HEALTH ====="
 
 curl --fail --retry 10 --retry-delay 2 \
-    --max-time 5 http://100.97.4.2/health
+    --max-time 5 "http://$(kubectl --context k3d-myapp get svc nginx -o jsonpath='{.status.loadBalancer.ingress[0].ip}')/health"
 
 echo "===== SECURITY AND COMPLIANCE AUDIT ====="
 
-./capstone/cybersecurity-governance/collect-evidence.sh
+AUDIT_LOG=$(mktemp)
+
+./capstone/cybersecurity-governance/collect-evidence.sh | tee "$AUDIT_LOG"
+
+EVIDENCE=$(sed -n 's/^Evidence directory: //p' "$AUDIT_LOG" | tail -n 1)
+
+rm -f "$AUDIT_LOG"
+
+test -n "$EVIDENCE"
+
+./scripts/validate-evidence.sh "$EVIDENCE"
 
 echo "===== ENVIRONMENT CHECKPOINT ====="
 

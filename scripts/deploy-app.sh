@@ -6,7 +6,7 @@ ROOT="$(git rev-parse --show-toplevel)"
 cd "$ROOT"
 
 CONTEXT="k3d-myapp"
-IMAGE="week-2-flask:team4-remediated-v2"
+IMAGE="week-2-flask:team4-rebuild-$(git rev-parse --short HEAD)-$(date +%s)"
 
 if [ "$(kubectl config current-context)" != "$CONTEXT" ]; then
     echo "ERROR: Unexpected Kubernetes context."
@@ -83,7 +83,9 @@ done
 echo "===== DEPLOYING FLASK ====="
 
 k apply -f manifests/flask-service.yaml
-k apply -f manifests/flask-deployment.yaml
+kubectl set image --local \
+    -f manifests/flask-deployment.yaml \
+    flask="$IMAGE" -o yaml | k apply -f -
 
 k rollout status deployment/flask --timeout=120s
 

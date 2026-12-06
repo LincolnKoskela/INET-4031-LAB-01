@@ -91,7 +91,7 @@ echo "Flask security context: PASS"
 
 echo "===== NETWORK POLICIES ====="
 
-for policy in default-deny \
+for policy in default-deny-ingress \
     allow-flask-to-postgres \
     allow-nginx-to-flask \
     allow-prometheus-to-flask \

@@ -13,10 +13,7 @@ spec:
     matchLabels:
       app: db
   strategy:
-    type: RollingUpdate
-    rollingUpdate:
-      maxSurge: 1
-      maxUnavailable: 0
+    type: Recreate
   template:
     metadata:
       annotations:
@@ -37,6 +34,8 @@ spec:
                 - pg_isready
                 - -U 
                 - appuser
+                - -d
+                - statustracker
             failureThreshold: 5
             periodSeconds: 10
             timeoutSeconds: 5

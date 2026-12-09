@@ -62,7 +62,7 @@ k apply -f manifests/db-data-persistentvolumeclaim.yaml
 k apply -f manifests/db-service.yaml
 k apply -f manifests/db-deployment.yaml
 
-k rollout status deployment/db --timeout=120s
+k rollout status deployment/db --timeout=240s
 
 echo "===== VERIFYING DATABASE ====="
 

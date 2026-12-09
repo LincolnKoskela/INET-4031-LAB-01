@@ -52,6 +52,18 @@ These results are from the December 6, 2026 rehearsal documented below, not live
 
 ---
 
+## How to run this
+
+The application is deployed and verified using the automated rebuild and checkpoint scripts on an authorized, prepared RHEL environment.
+
+- [Environment preparation](#preparation--clone-the-github-repository)
+- [Automated rebuild instructions](#step-4--rebuild-the-environment-from-github)
+- [Environment verification](#step-5--re-run-the-environment-checkpoint)
+- [Operational runbook](capstone/cybersecurity-governance/RUNBOOK.md)
+- [Final capstone deliverables](#final-capstone-deliverables)
+
+Follow the prerequisites and safety instructions before executing the rebuild or teardown scripts.
+
 ## Demonstration Schedule
 | Step | Demonstration Requirement | Time |
 |---|---|---|

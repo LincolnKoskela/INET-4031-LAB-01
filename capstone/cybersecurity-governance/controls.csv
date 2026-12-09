@@ -1,0 +1,18 @@
+id,area,control,test,expected,status,evidence
+IMG-01,Image,No critical image vulnerabilities,Trivy image scan,Zero CRITICAL,Pass,evidence/trivy-image-after.json
+IMG-02,Image,Reduce HIGH and CRITICAL vulnerabilities,Compare before and after scans,Reduction of at least one,Pass,evidence/trivy-image-before.json; evidence/trivy-image-after.json
+IMG-03,Image,No embedded secrets,Trivy image secret scan,Zero detected secrets,Pass,evidence/trivy-image-after.json
+REP-01,Repository,No unresolved repository secrets,Gitleaks full history scan,Zero unresolved,Pass,evidence/gitleaks-report.json
+WL-01,Workload,Run container as non-root,Inspect security context and runtime UID,UID 1000,Pass,evidence/workload-security.txt
+WL-02,Workload,Prevent privilege escalation,Inspect security context,false,Pass,evidence/workload-security.txt
+WL-03,Workload,Drop Linux capabilities,Inspect security context,Drop ALL,Pass,evidence/workload-security.txt
+WL-04,Workload,Read-only root filesystem,Inspect security context,true,Pass,evidence/workload-security.txt
+WL-05,Workload,Configure resource requests and limits,Inspect deployment resources,CPU and memory configured,Pass,evidence/workload-security.txt
+WL-06,Workload,Configure health probes,Inspect deployment probes,Liveness and readiness configured,Pass,evidence/manifest-remediation-verification.txt
+RB-01,RBAC,Use dedicated application ServiceAccount,Inspect deployment,flask-app,Pass,evidence/workload-security.txt
+RB-02,RBAC,Enforce least-privilege permissions,Run eight authorization checks,All predictions match,Pass,evidence/rbac-checks.txt
+NET-01,Network,Default-deny ingress,Inspect NetworkPolicy,Default deny configured,Pass,evidence/networkpolicy-inspection.txt
+NET-02,Network,Restrict database access,Test Flask and Nginx connectivity,Only authorized connection succeeds,Pass,evidence/netpol-tests.txt
+NET-03,Network,Restrict direct Flask access,Test database and Nginx connectivity,Only authorized connection succeeds,Pass,evidence/netpol-tests.txt
+PROC-01,Process,Maintain reproducible security evidence,Execute automated evidence script,Complete within five minutes,Pass,evidence/final-automation-verification.txt
+PROC-02,Process,Require reviewed changes through pull requests,Verify team repository branch protection,Required PR and CI checks,Pending,Pending

@@ -52,6 +52,18 @@ These results are from the December 6, 2026 rehearsal documented below, not live
 
 ---
 
+## How to run this
+
+The application is deployed and verified using the automated rebuild and checkpoint scripts on an authorized, prepared RHEL environment.
+
+- [Environment preparation](#preparation--clone-the-github-repository)
+- [Automated rebuild instructions](#step-4--rebuild-the-environment-from-github)
+- [Environment verification](#step-5--re-run-the-environment-checkpoint)
+- [Operational runbook](capstone/cybersecurity-governance/RUNBOOK.md)
+- [Final capstone deliverables](#final-capstone-deliverables)
+
+Follow the prerequisites and safety instructions before executing the rebuild or teardown scripts.
+
 ## Demonstration Schedule
 | Step | Demonstration Requirement | Time |
 |---|---|---|
@@ -1013,4 +1025,51 @@ Team 4 demonstrated the ability to:
 | Sprint 4 | Week 8 | [Sprint 4](https://docs.google.com/document/d/1CogcPh87iZO-TxHJpWODKy0XHAYlg9g3YzIMFPQrhAY/edit?tab=t.0)| Lab 8 | 
 | Sprint 5 | Week 9 | [Sprint 5](https://docs.google.com/document/d/1P-bKz5P54iprmh2mg6cExDBpPSflPwgaV23OFkp11FE/edit?tab=t.0)| Lab 9 | 
 | ADR | Week 10 | [ADR](https://docs.google.com/document/d/1igUm3zDheRvD3wfvUPrWKN9EocW_JxHORnXmw9tPxXc/edit?tab=t.0) | Challenge Kickoff |
+
+
+---
+
+## Final Capstone Deliverables
+
+### Documentation
+
+| Deliverable | Link |
+|---|---|
+| Architecture and System Diagram | [ARCHITECTURE.md](capstone/cybersecurity-governance/ARCHITECTURE.md) |
+| Operational Runbook | [RUNBOOK.md](capstone/cybersecurity-governance/RUNBOOK.md) |
+| Tool Versions | [TOOL-VERSIONS.txt](capstone/cybersecurity-governance/TOOL-VERSIONS.txt) |
+| Python Dependencies | [requirements.txt](capstone/cybersecurity-governance/requirements.txt) |
+| Final QA Report | [QA Report](docs/qa-report-final.md) |
+| Rebuild Gap Log | [REBUILD-GAPS.md](capstone/cybersecurity-governance/REBUILD-GAPS.md) |
+| Final Sprint Retrospective | [Retrospective](docs/final-sprint-retrospective.md) |
+
+### Cybersecurity Governance and Compliance
+
+| Deliverable | Link |
+|---|---|
+| Control Matrix | [17 Security Controls](capstone/cybersecurity-governance/controls.csv) |
+| Risk Register | [12 Identified Risks](capstone/cybersecurity-governance/risk-register.md) |
+| Access Control Policy | [Policy](capstone/cybersecurity-governance/policies/access-control.md) |
+| Vulnerability Management Policy | [Policy](capstone/cybersecurity-governance/policies/vulnerability-management.md) |
+| Change and Evidence Management Policy | [Policy](capstone/cybersecurity-governance/policies/change-and-evidence-management.md) |
+| Security Evidence | [Evidence Directory](capstone/cybersecurity-governance/evidence/) |
+| Before and After Scanner Results | [Scanner Comparison](capstone/cybersecurity-governance/evidence/scanner-comparison.txt) |
+| RBAC Verification | [RBAC Results](capstone/cybersecurity-governance/evidence/rbac-checks.txt) |
+| NetworkPolicy Verification | [NetworkPolicy Results](capstone/cybersecurity-governance/evidence/netpol-tests.txt) |
+| Secrets Scanning | [Gitleaks Report](capstone/cybersecurity-governance/evidence/gitleaks-report.json) |
+| Automated Evidence Collection | [collect-evidence.sh](capstone/cybersecurity-governance/collect-evidence.sh) |
+
+### Infrastructure and Automation
+
+| Component | Link |
+|---|---|
+| Ansible Reference Playbooks | [Ansible](ansible/) |
+| Infrastructure Configuration | [OpenTofu](infrastructure/) |
+| Kubernetes Manifests | [Manifests](manifests/) |
+| Environment Checkpoint | [checkpoint.sh](checkpoint.sh) |
+| Automated Rebuild | [rebuild.sh](rebuild.sh) |
+| Guarded Environment Teardown | [destroy.sh](destroy.sh) |
+| Deployment and Automation Scripts | [Scripts](scripts/) |
+| Evidence Validation | [validate-evidence.sh](scripts/validate-evidence.sh) |
+| Environment Checkpoint Evidence | [Checkpoint Results](capstone/cybersecurity-governance/ENVIRONMENT-CHECKPOINT.txt) |
 

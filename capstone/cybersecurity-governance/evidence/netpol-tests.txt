@@ -1,0 +1,17 @@
+===== EXPECTED RESULTS =====
+NP01: Flask to PostgreSQL - ALLOWED
+NP02: Nginx to PostgreSQL - BLOCKED
+NP03: Database to Flask - BLOCKED
+NP04: Nginx to Flask - ALLOWED
+===== ACTUAL RESULTS =====
+Fri Dec  4 01:13:28 AM UTC 2026
+NP01: Flask to PostgreSQL
+Connected
+NP02: Nginx to PostgreSQL
+command terminated with exit code 1
+Exit code: 1
+NP03: Database to Flask
+command terminated with exit code 1
+Exit code: 1
+NP04: Nginx to Flask
+Exit code: 0

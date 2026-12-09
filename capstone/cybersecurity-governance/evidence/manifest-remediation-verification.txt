@@ -1,0 +1,60 @@
+deployment.apps/flask configured
+Waiting for deployment "flask" rollout to finish: 0 out of 3 new replicas have been updated...
+Waiting for deployment "flask" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "flask" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "flask" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "flask" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "flask" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "flask" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "flask" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "flask" rollout to finish: 1 old replicas are pending termination...
+deployment "flask" successfully rolled out
+NAME                     READY   STATUS        RESTARTS   AGE
+flask-5d9996c6bf-68mwq   1/1     Terminating   0          34m
+flask-5d9996c6bf-d6h6q   1/1     Terminating   0          34m
+flask-5d9996c6bf-m5dnq   1/1     Terminating   0          34m
+flask-788c8cbd6-5w822    1/1     Running       0          37s
+flask-788c8cbd6-g68sl    1/1     Running       0          25s
+flask-788c8cbd6-lfn7x    1/1     Running       0          13s
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    16  100    16    0     0   1777      0 --:--:-- --:--:-- --:--:--  1777
+HTTP/1.1 200 OK
+Server: nginx/1.31.8
+Date: Fri, 04 Dec 2026 01:30:07 GMT
+Content-Type: application/json
+Content-Length: 16
+Connection: keep-alive
+
+{"status":"ok"}
+===== HEALTH PROBES =====
+{
+  "livenessProbe": {
+    "exec": {
+      "command": [
+        "curl",
+        "-f",
+        "http://localhost:5000/health"
+      ]
+    },
+    "failureThreshold": 3,
+    "initialDelaySeconds": 10,
+    "periodSeconds": 10,
+    "successThreshold": 1,
+    "timeoutSeconds": 5
+  },
+  "readinessProbe": {
+    "exec": {
+      "command": [
+        "curl",
+        "-f",
+        "http://localhost:5000/health"
+      ]
+    },
+    "failureThreshold": 3,
+    "initialDelaySeconds": 5,
+    "periodSeconds": 10,
+    "successThreshold": 1,
+    "timeoutSeconds": 5
+  }
+}

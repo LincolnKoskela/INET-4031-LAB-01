@@ -1,0 +1,141 @@
+apps/v1/Deployment db                                                         💥
+    path=/home/koske113/INET-4031-LAB-01/manifests/db-deployment.yaml
+    [CRITICAL] Container Ephemeral Storage Request and Limit
+        · db -> Ephemeral Storage limit is not set
+            Resource limits are recommended to avoid resource DDOS. Set resources.limits.ephemeral-storage
+        · db -> Ephemeral Storage request is not set
+            Resource requests are recommended to make sure the application can start and run without crashing. Set resource.requests.ephemeral-storage
+    [CRITICAL] Container Security Context ReadOnlyRootFilesystem
+        · db -> Container has no configured security context
+            Set securityContext to run the container in a more secure context.
+    [CRITICAL] Container Resources
+        · db -> CPU limit is not set
+            Resource limits are recommended to avoid resource DDOS. Set resources.limits.cpu
+        · db -> Memory limit is not set
+            Resource limits are recommended to avoid resource DDOS. Set resources.limits.memory
+        · db -> CPU request is not set
+            Resource requests are recommended to make sure that the application can start and run without crashing. Set resources.requests.cpu
+        · db -> Memory request is not set
+            Resource requests are recommended to make sure that the application can start and run without crashing. Set resources.requests.memory
+    [CRITICAL] Pod NetworkPolicy
+        · The pod does not have a matching NetworkPolicy
+            Create a NetworkPolicy that targets this pod to control who/what can communicate with this pod. Note, this feature needs to be supported by the CNI implementation used in the Kubernetes
+            cluster to have an effect.
+    [CRITICAL] Pod Probes
+        · Container is missing a readinessProbe
+            A readinessProbe should be used to indicate when the service is ready to receive traffic. Without it, the Pod is risking to receive traffic before it has booted. It's also used during
+            rollouts, and can prevent downtime if a new version of the application is failing.
+            More information: https://github.com/zegl/kube-score/blob/master/README_PROBES.md
+    [CRITICAL] Container Image Pull Policy
+        · db -> ImagePullPolicy is not set to Always
+            It's recommended to always set the ImagePullPolicy to Always, to make sure that the imagePullSecrets are always correct, and to always get the image you want.
+    [CRITICAL] Container Security Context User Group ID
+        · db -> Container has no configured security context
+            Set securityContext to run the container in a more secure context.
+    [WARNING] Deployment Replicas
+        · Deployment few replicas
+            Deployments targeted by Services are recommended to have at least 2 replicas to prevent unwanted downtime.
+apps/v1/Deployment flask                                                      💥
+    path=/home/koske113/INET-4031-LAB-01/manifests/flask-deployment.yaml
+    [CRITICAL] Pod NetworkPolicy
+        · The pod does not have a matching NetworkPolicy
+            Create a NetworkPolicy that targets this pod to control who/what can communicate with this pod. Note, this feature needs to be supported by the CNI implementation used in the Kubernetes
+            cluster to have an effect.
+    [CRITICAL] Pod Probes
+        · Container is missing a readinessProbe
+            A readinessProbe should be used to indicate when the service is ready to receive traffic. Without it, the Pod is risking to receive traffic before it has booted. It's also used during
+            rollouts, and can prevent downtime if a new version of the application is failing.
+            More information: https://github.com/zegl/kube-score/blob/master/README_PROBES.md
+    [CRITICAL] Container Resources
+        · flask -> CPU limit is not set
+            Resource limits are recommended to avoid resource DDOS. Set resources.limits.cpu
+        · flask -> Memory limit is not set
+            Resource limits are recommended to avoid resource DDOS. Set resources.limits.memory
+        · flask -> CPU request is not set
+            Resource requests are recommended to make sure that the application can start and run without crashing. Set resources.requests.cpu
+        · flask -> Memory request is not set
+            Resource requests are recommended to make sure that the application can start and run without crashing. Set resources.requests.memory
+    [CRITICAL] Container Image Tag
+        · flask -> Image with latest tag
+            Using a fixed tag is recommended to avoid accidental upgrades
+    [CRITICAL] Container Security Context User Group ID
+        · flask -> Container has no configured security context
+            Set securityContext to run the container in a more secure context.
+    [CRITICAL] Container Image Pull Policy
+        · flask -> ImagePullPolicy is not set to Always
+            It's recommended to always set the ImagePullPolicy to Always, to make sure that the imagePullSecrets are always correct, and to always get the image you want.
+    [CRITICAL] Container Ephemeral Storage Request and Limit
+        · flask -> Ephemeral Storage limit is not set
+            Resource limits are recommended to avoid resource DDOS. Set resources.limits.ephemeral-storage
+        · flask -> Ephemeral Storage request is not set
+            Resource requests are recommended to make sure the application can start and run without crashing. Set resource.requests.ephemeral-storage
+    [CRITICAL] Container Security Context ReadOnlyRootFilesystem
+        · flask -> Container has no configured security context
+            Set securityContext to run the container in a more secure context.
+    [WARNING] Deployment Replicas
+        · Deployment few replicas
+            Deployments targeted by Services are recommended to have at least 2 replicas to prevent unwanted downtime.
+apps/v1/Deployment nginx                                                      💥
+    path=/home/koske113/INET-4031-LAB-01/manifests/nginx-deployment.yaml
+    [CRITICAL] Container Ephemeral Storage Request and Limit
+        · nginx -> Ephemeral Storage limit is not set
+            Resource limits are recommended to avoid resource DDOS. Set resources.limits.ephemeral-storage
+        · nginx -> Ephemeral Storage request is not set
+            Resource requests are recommended to make sure the application can start and run without crashing. Set resource.requests.ephemeral-storage
+    [CRITICAL] Container Security Context ReadOnlyRootFilesystem
+        · nginx -> Container has no configured security context
+            Set securityContext to run the container in a more secure context.
+    [CRITICAL] Container Resources
+        · nginx -> CPU limit is not set
+            Resource limits are recommended to avoid resource DDOS. Set resources.limits.cpu
+        · nginx -> Memory limit is not set
+            Resource limits are recommended to avoid resource DDOS. Set resources.limits.memory
+        · nginx -> CPU request is not set
+            Resource requests are recommended to make sure that the application can start and run without crashing. Set resources.requests.cpu
+        · nginx -> Memory request is not set
+            Resource requests are recommended to make sure that the application can start and run without crashing. Set resources.requests.memory
+    [CRITICAL] Pod NetworkPolicy
+        · The pod does not have a matching NetworkPolicy
+            Create a NetworkPolicy that targets this pod to control who/what can communicate with this pod. Note, this feature needs to be supported by the CNI implementation used in the Kubernetes
+            cluster to have an effect.
+    [CRITICAL] Pod Probes
+        · Container is missing a readinessProbe
+            A readinessProbe should be used to indicate when the service is ready to receive traffic. Without it, the Pod is risking to receive traffic before it has booted. It's also used during
+            rollouts, and can prevent downtime if a new version of the application is failing.
+            More information: https://github.com/zegl/kube-score/blob/master/README_PROBES.md
+    [CRITICAL] Container Image Pull Policy
+        · nginx -> ImagePullPolicy is not set to Always
+            It's recommended to always set the ImagePullPolicy to Always, to make sure that the imagePullSecrets are always correct, and to always get the image you want.
+    [CRITICAL] Container Security Context User Group ID
+        · nginx -> Container has no configured security context
+            Set securityContext to run the container in a more secure context.
+    [WARNING] Deployment Strategy
+        · Deployment update strategy
+            The deployment is used by a service but not using the RollingUpdate strategy which can cause interruptions. Set .spec.strategy.type to RollingUpdate.
+            More information: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#strategy
+    [WARNING] Deployment Replicas
+        · Deployment few replicas
+            Deployments targeted by Services are recommended to have at least 2 replicas to prevent unwanted downtime.
+networking.k8s.io/v1/NetworkPolicy allow-flask-to-postgres in default         💥
+    path=/home/koske113/INET-4031-LAB-01/manifests/allow-flask-to-postgres.yaml
+    [CRITICAL] NetworkPolicy targets Pod
+        · The NetworkPolicys selector doesn't match any pods
+networking.k8s.io/v1/NetworkPolicy allow-ingress-to-nginx in default          💥
+    path=/home/koske113/INET-4031-LAB-01/manifests/allow-ingress-to-nginx.yaml
+    [CRITICAL] NetworkPolicy targets Pod
+        · The NetworkPolicys selector doesn't match any pods
+networking.k8s.io/v1/NetworkPolicy allow-nginx-to-flask in default            💥
+    path=/home/koske113/INET-4031-LAB-01/manifests/allow-nginx-to-flask.yaml
+    [CRITICAL] NetworkPolicy targets Pod
+        · The NetworkPolicys selector doesn't match any pods
+networking.k8s.io/v1/NetworkPolicy allow-prometheus-to-flask in default       💥
+    path=/home/koske113/INET-4031-LAB-01/manifests/allow-prometheus-to-flask.yaml
+    [CRITICAL] NetworkPolicy targets Pod
+        · The NetworkPolicys selector doesn't match any pods
+networking.k8s.io/v1/NetworkPolicy default-deny-ingress in default            💥
+    path=/home/koske113/INET-4031-LAB-01/manifests/default-deny.yaml
+    [CRITICAL] NetworkPolicy targets Pod
+        · The NetworkPolicys selector doesn't match any pods
+v1/Service db                                                                 ✅
+v1/Service flask                                                              ✅
+v1/Service nginx                                                              ✅

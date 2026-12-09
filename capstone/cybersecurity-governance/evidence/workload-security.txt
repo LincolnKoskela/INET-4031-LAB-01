@@ -1,0 +1,57 @@
+===== FLASK SERVICE ACCOUNT =====
+flask-app
+===== POD SECURITY CONTEXT =====
+{}
+===== CONTAINER SECURITY AND RESOURCES =====
+{
+  "name": "flask",
+  "securityContext": {
+    "allowPrivilegeEscalation": false,
+    "capabilities": {
+      "drop": [
+        "ALL"
+      ]
+    },
+    "readOnlyRootFilesystem": true,
+    "runAsNonRoot": true,
+    "runAsUser": 1000
+  },
+  "resources": {
+    "limits": {
+      "cpu": "500m",
+      "memory": "256Mi"
+    },
+    "requests": {
+      "cpu": "100m",
+      "memory": "128Mi"
+    }
+  },
+  "livenessProbe": null,
+  "readinessProbe": null
+}
+===== RUNNING CONTAINER IDENTITY =====
+uid=1000(appuser) gid=1000(appuser) groups=1000(appuser)
+===== CI WORKFLOWS =====
+total 12
+-rw-------. 1 koske113 koske113  671 Nov  5 19:42 backup.yml
+-rw-------. 1 koske113 koske113 2989 Nov 13 16:24 ci.yml
+-rw-------. 1 koske113 koske113 1162 Oct 27 15:54 scheduled-maintenance.yml
+===== IMAGE VULNERABILITY COUNTS =====
+before:
+[
+  {
+    "severity": "CRITICAL",
+    "count": 1
+  },
+  {
+    "severity": "HIGH",
+    "count": 129
+  }
+]
+after:
+[
+  {
+    "severity": "HIGH",
+    "count": 59
+  }
+]

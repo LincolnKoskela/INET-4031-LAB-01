@@ -1,19 +1,58 @@
+<div align="center">
+
 # Team 4 — The Technologist Masterz
 
-## Cybersecurity Governance and Compliance
+### Cybersecurity Governance & Compliance
 
-**Application:** Incident Tracking Application  
-**Team:** Team 4  
-**Cluster:** myapp  
-**Kubernetes Context:** k3d-myapp  
-**Assigned Subnet:** 100.97.4.0/24  
-**GitHub Branch:** capstone-cybersecurity  
-**Demonstration Duration:** 15–20 minutes  
+**Incident Tracking Application | INET 4031 Capstone**
+
+![Kubernetes](https://img.shields.io/badge/Kubernetes-k3d-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
+![Python](https://img.shields.io/badge/Python-Flask-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Nginx](https://img.shields.io/badge/Nginx-Reverse_Proxy-009639?style=for-the-badge&logo=nginx&logoColor=white)
+
+![Prometheus](https://img.shields.io/badge/Prometheus-Monitoring-E6522C?style=flat-square&logo=prometheus&logoColor=white)
+![MinIO](https://img.shields.io/badge/MinIO-Object_Storage-C72E49?style=flat-square)
+![Restic](https://img.shields.io/badge/Restic-Backups-475569?style=flat-square)
+![Security](https://img.shields.io/badge/Security-Trivy_%7C_Gitleaks_%7C_Checkov-0F766E?style=flat-square)
+
+[Demonstration](#demonstration-schedule) · [Validation Results](#rehearsal-validation-results) · [Architecture](#system-architecture) · [Team](#team-members)
+
+</div>
+
+---
+
+## Project Overview
+
+A Kubernetes-based incident tracking REST API integrating automated deployment, workload hardening, least-privilege access, network segmentation, monitoring, database backups, and compliance evidence collection.
+
+### Recorded Rehearsal Highlights
+
+| Automated rebuild | Seeded incidents | RBAC checks | Network isolation | Critical image vulnerabilities |
+| :---: | :---: | :---: | :---: | :---: |
+| **172.643s** | **50,000** | **8/8 PASS** | **4/4 PASS** | **0** |
+
+These results are from the December 6, 2026 rehearsal documented below, not live status indicators.
+
+### Environment Configuration
+
+| Parameter | Value |
+|---|---|
+| Application | Incident Tracking Application |
+| Team | Team 4 |
+| Cluster | `myapp` |
+| Kubernetes context | `k3d-myapp` |
+| Assigned subnet | `100.97.4.0/24` |
+| GitHub branch | `capstone-cybersecurity` |
+| Demonstration duration | 15–20 minutes |
+
+## Quick Navigation
+
+[Preparation](#preparation--clone-the-github-repository) · [Step 1](#step-1--run-the-environment-checkpoint) · [Step 2](#step-2--show-the-solution-is-complete-and-functional) · [Step 3](#step-3--delete-the-environment) · [Step 4](#step-4--rebuild-the-environment-from-github) · [Step 5](#step-5--re-run-the-environment-checkpoint) · [Step 6](#step-6--show-the-rebuilt-solution-is-complete-and-functional) · [Step 7](#step-7--final-environment-teardown)
 
 ---
 
 ## Demonstration Schedule
-
 | Step | Demonstration Requirement | Time |
 |---|---|---|
 | 1 | Run Environment CheckPoint | 1 minute |
@@ -28,7 +67,6 @@
 ---
 
 ## Preparation — Clone the GitHub Repository
-
 Perform this preparation before beginning the timed demonstration.
 
 ```bash
@@ -46,7 +84,6 @@ git rev-parse HEAD
 ```
 
 ### Expected Result
-
 - Repository successfully cloned from GitHub.
 - Current directory is the newly cloned repository.
 - Git displays the current commit hash.
@@ -59,58 +96,58 @@ ls -l checkpoint.sh destroy.sh rebuild.sh
 ```
 
 ### Expected Result
-
 All three scripts exist and have executable permissions.
 
 ---
 
 # Step 1 — Run the Environment CheckPoint
-
 **Objective:** Demonstrate that the existing environment is healthy
 before performing the teardown and rebuild.
 
-### Execute
+The Environment CheckPoint verifies that our Kubernetes
+infrastructure, application, database, monitoring, backup
+infrastructure, and required security configurations are healthy.
 
+### Execute
 ```bash
 time ./checkpoint.sh
 ```
 
 ### Expected Result
-
 ```text
-===== TEAM 4 ENVIRONMENT CHECKPOINT =====
+\===== TEAM 4 ENVIRONMENT CHECKPOINT =====
 
-===== KUBERNETES NODES =====
+\===== KUBERNETES NODES =====
 k3d-myapp-agent-0    Ready
 k3d-myapp-agent-1    Ready
 k3d-myapp-server-0   Ready
 
-===== APPLICATION DEPLOYMENTS =====
+\===== APPLICATION DEPLOYMENTS =====
 deployment "db" successfully rolled out
 deployment "flask" successfully rolled out
 deployment "nginx" successfully rolled out
 
-===== MONITORING =====
+\===== MONITORING =====
 deployment "prometheus-server" successfully rolled out
 deployment "prometheus-kube-state-metrics" successfully rolled out
 
-===== BACKUP INFRASTRUCTURE =====
+\===== BACKUP INFRASTRUCTURE =====
 deployment "minio" successfully rolled out
 
-===== PERSISTENT STORAGE =====
+\===== PERSISTENT STORAGE =====
 db-data: PASS
 minio-data: PASS
 
-===== APPLICATION HEALTH =====
+\===== APPLICATION HEALTH =====
 {"status":"ok"}
 
-===== DATABASE CONNECTIVITY =====
+\===== DATABASE CONNECTIVITY =====
 Incident records: 50000 or more
 
-===== WORKLOAD SECURITY =====
+\===== WORKLOAD SECURITY =====
 Flask security context: PASS
 
-===== RBAC =====
+\===== RBAC =====
 RBAC: PASS
 
 CORE ENVIRONMENT CHECKPOINT: PASS
@@ -118,23 +155,14 @@ CORE ENVIRONMENT CHECKPOINT: PASS
 
 **Measured rehearsal runtime:** 2.787 seconds.
 
-### Demonstration Talking Point
-
-The Environment CheckPoint verifies that our Kubernetes
-infrastructure, application, database, monitoring, backup
-infrastructure, and required security configurations are healthy.
-
 ---
 
 # Step 2 — Show the Solution Is Complete and Functional
-
 **Objective:** Demonstrate application functionality, monitoring,
 database optimization, and cybersecurity controls.
 
 ## 2.1 — Verify Application Health
-
 ### Execute
-
 ```bash
 APP_IP=$(kubectl --context k3d-myapp get svc nginx \
     -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
@@ -147,7 +175,6 @@ echo ""
 ```
 
 ### Expected Result
-
 ```text
 Application endpoint: http://100.97.4.2
 {"status":"ok"}
@@ -160,14 +187,15 @@ address within the Team 4 subnet.
 
 ## 2.2 — Retrieve Existing Incidents
 
-### Execute
+**Objective:** The application successfully retrieves incident records from
+PostgreSQL through the Flask REST API and Nginx reverse proxy.
 
+### Execute
 ```bash
 curl -fsS "http://$APP_IP/incidents" | jq '.[0:3]'
 ```
 
 ### Expected Result
-
 The application returns three existing incident records in
 JSON format.
 
@@ -187,17 +215,15 @@ Example:
 Actual incident IDs, timestamps, descriptions, and statuses
 will vary.
 
-### Demonstration Talking Point
-
-The application successfully retrieves incident records from
-PostgreSQL through the Flask REST API and Nginx reverse proxy.
-
 ---
 
 ## 2.3 — Create and Verify a New Incident
 
-### Execute
+**Objective:** This verifies that the application can both retrieve and
+create incident records and that newly created records are
+persisted in PostgreSQL.
 
+### Execute
 ```bash
 DEMO_TITLE="Team 4 Demo $(date +%s)"
 
@@ -208,7 +234,6 @@ curl -fsS -X POST "http://$APP_IP/incidents" \
 ```
 
 ### Expected Result
-
 ```json
 {
   "id": 50001,
@@ -222,7 +247,6 @@ curl -fsS -X POST "http://$APP_IP/incidents" \
 The incident ID and timestamps will vary.
 
 ### Verify Database Persistence
-
 ```bash
 kubectl --context k3d-myapp exec deployment/db -- \
     psql -U appuser -d statustracker \
@@ -230,7 +254,6 @@ kubectl --context k3d-myapp exec deployment/db -- \
 ```
 
 ### Expected Result
-
 ```text
   id   |          title          | status
 -------+-------------------------+--------
@@ -238,18 +261,14 @@ kubectl --context k3d-myapp exec deployment/db -- \
 (1 row)
 ```
 
-### Demonstration Talking Point
-
-This verifies that the application can both retrieve and
-create incident records and that newly created records are
-persisted in PostgreSQL.
-
 ---
 
 ## 2.4 — Demonstrate Database Optimization
 
-### Execute
+**Objective:** The database contains an additional index to support
+incident queries involving status and creation time.
 
+### Execute
 ```bash
 kubectl --context k3d-myapp exec deployment/db -- \
     psql -U appuser -d statustracker \
@@ -257,7 +276,6 @@ kubectl --context k3d-myapp exec deployment/db -- \
 ```
 
 ### Expected Result
-
 ```text
           indexname
 ------------------------------
@@ -266,17 +284,15 @@ kubectl --context k3d-myapp exec deployment/db -- \
 (2 rows)
 ```
 
-### Demonstration Talking Point
-
-The database contains an additional index to support
-incident queries involving status and creation time.
-
 ---
 
 ## 2.5 — Demonstrate Prometheus Monitoring
 
-### Execute
+**Objective:** Prometheus successfully collects metrics from all three
+Flask replicas, providing visibility into application
+health and HTTP request activity.
 
+### Execute
 ```bash
 kubectl --context k3d-myapp get --raw \
     '/api/v1/namespaces/monitoring/services/prometheus-server:80/proxy/api/v1/targets' \
@@ -288,7 +304,6 @@ kubectl --context k3d-myapp get --raw \
 ```
 
 ### Expected Result
-
 ```json
 {
   "total": 10,
@@ -298,7 +313,6 @@ kubectl --context k3d-myapp get --raw \
 ```
 
 ### Verify Flask Metrics Collection
-
 ```bash
 kubectl --context k3d-myapp get --raw \
     '/api/v1/namespaces/monitoring/services/prometheus-server:80/proxy/api/v1/query?query=flask_http_request_duration_seconds_count' \
@@ -311,7 +325,6 @@ kubectl --context k3d-myapp get --raw \
 ```
 
 ### Expected Result
-
 Prometheus returns Flask HTTP request metrics, including
 request paths, HTTP status codes, and request counts.
 
@@ -326,18 +339,19 @@ Example:
 }
 ```
 
-### Demonstration Talking Point
-
-Prometheus successfully collects metrics from all three
-Flask replicas, providing visibility into application
-health and HTTP request activity.
-
 ---
 
 ## 2.6 — Demonstrate Cybersecurity and Compliance
 
-### Execute Security Evidence Collection
+**Objective:** Our cybersecurity governance solution implements container
+hardening, least-privilege access, network segmentation,
+vulnerability scanning, repository secret scanning, and
+automated compliance evidence collection.
 
+Remaining findings are documented for risk review rather
+than represented as eliminated.
+
+### Execute Security Evidence Collection
 ```bash
 export TEAM_REPO_REMOTE="git@github.com:LincolnKoskela/INET-4031-LAB-01.git"
 
@@ -345,7 +359,6 @@ time ./capstone/cybersecurity-governance/collect-evidence.sh
 ```
 
 ### Expected Result
-
 ```text
 nodes: exit code 0
 pods: exit code 0
@@ -370,7 +383,6 @@ the rehearsal. These results are reviewed through the
 security control matrix and risk register.
 
 ### Validate Security Evidence
-
 ```bash
 EVIDENCE=$(find capstone/cybersecurity-governance/evidence \
     -mindepth 1 -maxdepth 1 -type d \
@@ -382,15 +394,14 @@ echo "Validating: $EVIDENCE"
 ```
 
 ### Expected Result
-
 ```text
-===== VALIDATING RBAC =====
+\===== VALIDATING RBAC =====
 RBAC: 8/8 PASS
 
-===== VALIDATING NETWORK ISOLATION =====
+\===== VALIDATING NETWORK ISOLATION =====
 Network isolation: 4/4 PASS
 
-===== VALIDATING IMAGE SECURITY =====
+\===== VALIDATING IMAGE SECURITY =====
 Critical image vulnerabilities: 0
 
 Runtime target: PASS
@@ -399,7 +410,6 @@ SECURITY EVIDENCE VALIDATION: PASS
 ```
 
 ### Demonstrate Security Improvements
-
 | Security Metric | Before Remediation | After Remediation |
 |---|---:|---:|
 | HIGH image vulnerabilities | 129 | 59 |
@@ -413,29 +423,19 @@ These are the recorded before-and-after remediation results.
 Future scanner results may change as vulnerability databases
 are updated.
 
-### Demonstration Talking Point
-
-Our cybersecurity governance solution implements container
-hardening, least-privilege access, network segmentation,
-vulnerability scanning, repository secret scanning, and
-automated compliance evidence collection.
-
-Remaining findings are documented for risk review rather
-than represented as eliminated.
-
 ---
 
 # Step 3 — Delete the Environment
-
 **Objective:** Demonstrate that the existing Kubernetes environment
 can be safely removed using automated teardown.
 
-WARNING: This operation deletes Team 4's Kubernetes cluster,
-workloads, and persistent storage. Confirm authorization and
-preserve any required data before proceeding.
+The teardown script verifies the repository, cluster name,
+and assigned subnet before deleting our environment.
+
+> [!WARNING]
+> This operation deletes Team 4's Kubernetes cluster, workloads, and persistent storage. Confirm authorization and preserve any required data before proceeding.
 
 ### Execute
-
 ```bash
 time ./destroy.sh
 ```
@@ -447,9 +447,8 @@ DELETE-myapp
 ```
 
 ### Expected Result
-
 ```text
-===== TEAM 4 ENVIRONMENT TEARDOWN =====
+\===== TEAM 4 ENVIRONMENT TEARDOWN =====
 
 Cluster: myapp
 Subnet: 100.97.4.0/24
@@ -462,20 +461,13 @@ TEAM 4 TEARDOWN: PASS
 ```
 
 ### Verify Environment Deletion
-
 ```bash
 k3d cluster list
 ```
 
 ### Expected Result
-
 ```text
 NAME     SERVERS   AGENTS   LOADBALANCER
-team-5   1/1       2/2      true
-team1    1/1       2/2      true
-team2    1/1       2/2      true
-team3    1/1       2/2      true
-team6    1/1       2/2      true
 ```
 
 The `myapp` cluster must no longer appear.
@@ -486,22 +478,14 @@ of other active clusters may vary during the demonstration.
 **Measured rehearsal teardown runtime:** 5 seconds,
 excluding confirmation input.
 
-### Demonstration Talking Point
-
-The teardown script verifies the repository, cluster name,
-and assigned subnet before deleting our environment.
-
 ---
 
 # Step 4 — Rebuild the Environment from GitHub
-
 **Objective:** Demonstrate that the complete solution can be
 reproduced using version-controlled automation.
 
 ## 4.1 — Clone a Fresh Copy of the Repository
-
 ### Execute
-
 ```bash
 cd "$HOME"
 
@@ -517,7 +501,6 @@ git rev-parse HEAD
 ```
 
 ### Expected Result
-
 ```text
 Cloning into '/home/<user>/team4-rebuild-<timestamp>'...
 
@@ -534,8 +517,18 @@ repository rather than relying on locally modified source files.
 
 ## 4.2 — Execute the Automated Rebuild
 
-### Execute
+**Objective:** The entire environment is recreated using a single master
+automation script. Application deployment, security controls,
+monitoring, backups, and compliance validation are integrated
+into the rebuild workflow.
 
+The measured rebuild completed in approximately 2 minutes
+and 53 seconds on the rehearsal VM.
+
+The rebuild creates a fresh seeded database rather than
+restoring historical incident records.
+
+### Execute
 ```bash
 set -o pipefail
 
@@ -546,7 +539,6 @@ No manual configuration should be necessary during the
 successful rebuild.
 
 ### Automated Rebuild Sequence
-
 The master rebuild script performs the following operations:
 
 1. Validates required tools and dependencies.
@@ -572,46 +564,45 @@ The master rebuild script performs the following operations:
 21. Reports the total rebuild runtime.
 
 ### Expected Result
-
 ```text
-===== TEAM 4 AUTOMATED REBUILD =====
+\===== TEAM 4 AUTOMATED REBUILD =====
 
-===== PREFLIGHT CHECKS =====
+\===== PREFLIGHT CHECKS =====
 
-===== PROVISIONING KUBERNETES =====
+\===== PROVISIONING KUBERNETES =====
 Cluster 'myapp' created successfully!
 
-===== APPLICATION AND SECURITY =====
+\===== APPLICATION AND SECURITY =====
 Application deployment completed.
 
-===== DATABASE SEEDING =====
+\===== DATABASE SEEDING =====
 done: inserted 50000 rows
 
-===== CONFIGURING DATABASE OPTIMIZATIONS =====
+\===== CONFIGURING DATABASE OPTIMIZATIONS =====
 Database optimization completed.
 
-===== MONITORING =====
+\===== MONITORING =====
 Monitoring deployment completed.
 
-===== BACKUP INFRASTRUCTURE =====
+\===== BACKUP INFRASTRUCTURE =====
 MinIO deployment completed.
 
-===== DATABASE BACKUP =====
+\===== DATABASE BACKUP =====
 Database backup completed.
 
-===== APPLICATION HEALTH =====
+\===== APPLICATION HEALTH =====
 {"status":"ok"}
 
-===== SECURITY AND COMPLIANCE AUDIT =====
+\===== SECURITY AND COMPLIANCE AUDIT =====
 Runtime target: PASS
 
-===== VALIDATING SECURITY EVIDENCE =====
+\===== VALIDATING SECURITY EVIDENCE =====
 RBAC: 8/8 PASS
 Network isolation: 4/4 PASS
 Critical image vulnerabilities: 0
 SECURITY EVIDENCE VALIDATION: PASS
 
-===== ENVIRONMENT CHECKPOINT =====
+\===== ENVIRONMENT CHECKPOINT =====
 CORE ENVIRONMENT CHECKPOINT: PASS
 
 Rebuild workflow completed in 173 seconds.
@@ -620,7 +611,6 @@ Runtime target: PASS
 ```
 
 ### Measured Rehearsal Performance
-
 | Metric | Target | Actual Result |
 |---|---|---|
 | Complete rebuild | 600 seconds or less | 172.643 seconds |
@@ -628,66 +618,54 @@ Runtime target: PASS
 | Database seed records | 50,000 | 50,000 |
 | Manual rebuild interventions | 0 | 0 |
 
-### Demonstration Talking Point
-
-The entire environment is recreated using a single master
-automation script. Application deployment, security controls,
-monitoring, backups, and compliance validation are integrated
-into the rebuild workflow.
-
-The measured rebuild completed in approximately 2 minutes
-and 53 seconds on the rehearsal VM.
-
-The rebuild creates a fresh seeded database rather than
-restoring historical incident records.
-
 ---
 
 # Step 5 — Re-Run the Environment CheckPoint
-
 **Objective:** Independently verify that the newly rebuilt
 environment is healthy.
 
-### Execute
+The independent CheckPoint confirms that the environment
+has been successfully recreated and that the required
+application and security configurations are present.
 
+### Execute
 ```bash
 time ./checkpoint.sh
 ```
 
 ### Expected Result
-
 ```text
-===== KUBERNETES NODES =====
+\===== KUBERNETES NODES =====
 k3d-myapp-agent-0    Ready
 k3d-myapp-agent-1    Ready
 k3d-myapp-server-0   Ready
 
-===== APPLICATION DEPLOYMENTS =====
+\===== APPLICATION DEPLOYMENTS =====
 deployment "db" successfully rolled out
 deployment "flask" successfully rolled out
 deployment "nginx" successfully rolled out
 
-===== MONITORING =====
+\===== MONITORING =====
 deployment "prometheus-server" successfully rolled out
 deployment "prometheus-kube-state-metrics" successfully rolled out
 
-===== BACKUP INFRASTRUCTURE =====
+\===== BACKUP INFRASTRUCTURE =====
 deployment "minio" successfully rolled out
 
-===== PERSISTENT STORAGE =====
+\===== PERSISTENT STORAGE =====
 db-data: PASS
 minio-data: PASS
 
-===== APPLICATION HEALTH =====
+\===== APPLICATION HEALTH =====
 {"status":"ok"}
 
-===== DATABASE CONNECTIVITY =====
+\===== DATABASE CONNECTIVITY =====
 Incident records: 50000
 
-===== WORKLOAD SECURITY =====
+\===== WORKLOAD SECURITY =====
 Flask security context: PASS
 
-===== RBAC =====
+\===== RBAC =====
 RBAC: PASS
 
 CORE ENVIRONMENT CHECKPOINT: PASS
@@ -695,24 +673,15 @@ CORE ENVIRONMENT CHECKPOINT: PASS
 
 **Measured post-rebuild CheckPoint runtime:** 3.565 seconds.
 
-### Demonstration Talking Point
-
-The independent CheckPoint confirms that the environment
-has been successfully recreated and that the required
-application and security configurations are present.
-
 ---
 
 # Step 6 — Show the Rebuilt Solution Is Complete and Functional
-
 **Objective:** Demonstrate that the rebuilt environment provides
 the same tested functionality and security controls as the
 original environment.
 
 ## 6.1 — Verify Application Health and Incident Retrieval
-
 ### Execute
-
 ```bash
 APP_IP=$(kubectl --context k3d-myapp get svc nginx \
     -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
@@ -725,7 +694,6 @@ curl -fsS "http://$APP_IP/incidents" | jq '.[0:3]'
 ```
 
 ### Expected Result
-
 ```text
 {"status":"ok"}
 ```
@@ -736,9 +704,7 @@ records in JSON format.
 ---
 
 ## 6.2 — Create an Incident in the Rebuilt Environment
-
 ### Execute
-
 ```bash
 DEMO_TITLE="Capstone Rebuild Verification $(date +%s)"
 
@@ -749,7 +715,6 @@ curl -fsS -X POST "http://$APP_IP/incidents" \
 ```
 
 ### Expected Result
-
 ```json
 {
   "id": 50001,
@@ -761,7 +726,6 @@ curl -fsS -X POST "http://$APP_IP/incidents" \
 ```
 
 ### Verify Database Persistence
-
 ```bash
 kubectl --context k3d-myapp exec deployment/db -- \
     psql -U appuser -d statustracker \
@@ -773,7 +737,6 @@ kubectl --context k3d-myapp exec deployment/db -- \
 ```
 
 ### Expected Result
-
 ```text
   id   |              title               | status
 -------+----------------------------------+--------
@@ -792,9 +755,7 @@ created after rebuilding.
 ---
 
 ## 6.3 — Verify Rebuilt Monitoring Infrastructure
-
 ### Execute
-
 ```bash
 kubectl --context k3d-myapp get --raw \
     '/api/v1/namespaces/monitoring/services/prometheus-server:80/proxy/api/v1/targets' \
@@ -806,7 +767,6 @@ kubectl --context k3d-myapp get --raw \
 ```
 
 ### Expected Result
-
 ```json
 {
   "total": 10,
@@ -821,15 +781,12 @@ deployed targets.
 ---
 
 ## 6.4 — Verify Rebuilt Security Controls
-
 ### Execute
-
 ```bash
 kubectl --context k3d-myapp get networkpolicy -n default
 ```
 
 ### Expected Result
-
 ```text
 default-deny-ingress
 allow-flask-to-postgres
@@ -839,7 +796,6 @@ allow-ingress-to-nginx
 ```
 
 ### Validate Newly Generated Security Evidence
-
 ```bash
 EVIDENCE=$(find capstone/cybersecurity-governance/evidence \
     -mindepth 1 -maxdepth 1 -type d \
@@ -851,15 +807,14 @@ echo "Validating: $EVIDENCE"
 ```
 
 ### Expected Result
-
 ```text
-===== VALIDATING RBAC =====
+\===== VALIDATING RBAC =====
 RBAC: 8/8 PASS
 
-===== VALIDATING NETWORK ISOLATION =====
+\===== VALIDATING NETWORK ISOLATION =====
 Network isolation: 4/4 PASS
 
-===== VALIDATING IMAGE SECURITY =====
+\===== VALIDATING IMAGE SECURITY =====
 Critical image vulnerabilities: 0
 
 Runtime target: PASS
@@ -871,15 +826,20 @@ SECURITY EVIDENCE VALIDATION: PASS
 
 ## 6.5 — Verify Backup Creation
 
-### Execute
+**Objective:** The rebuilt environment successfully reproduces the tested
+application functionality, monitoring infrastructure,
+database backup capability, and cybersecurity controls.
 
+No manual security configuration was required after the
+automated rebuild.
+
+### Execute
 ```bash
 grep -E 'snapshot .* saved|Database backup completed' \
     "$HOME/team4-demo-rebuild.log"
 ```
 
 ### Expected Result
-
 ```text
 snapshot <snapshot-id> saved
 Database backup completed.
@@ -888,27 +848,21 @@ Database backup completed.
 This confirms that the rebuild workflow successfully created
 a new Restic database backup.
 
-### Demonstration Talking Point
-
-The rebuilt environment successfully reproduces the tested
-application functionality, monitoring infrastructure,
-database backup capability, and cybersecurity controls.
-
-No manual security configuration was required after the
-automated rebuild.
-
 ---
 
 # Step 7 — Final Environment Teardown
-
 **Objective:** Remove Team 4's environment in preparation for
 the next Scrum Team's presentation.
 
 Preserve the demonstration log and security evidence before
 deleting the environment.
 
-### Execute
+> [!NOTE]
+> **Local VM rehearsals:** Preserve the evidence below, but skip the final teardown when planning another rehearsal. Return directly to Step 1 with the healthy environment running.
+>
+> **Graded presentation:** Complete final teardown unless the instructor explicitly waives it.
 
+### Execute
 ```bash
 umask 077
 
@@ -924,7 +878,6 @@ ls -lh "$FINAL_EVIDENCE/"
 ```
 
 ### Expected Result
-
 The rebuild log and timestamped security evidence directory
 are preserved outside the Kubernetes environment.
 
@@ -932,7 +885,6 @@ Raw evidence must be reviewed and redacted before committing
 it to GitHub.
 
 ### Delete the Environment
-
 ```bash
 time ./destroy.sh
 ```
@@ -944,9 +896,8 @@ DELETE-myapp
 ```
 
 ### Expected Result
-
 ```text
-===== TEAM 4 ENVIRONMENT TEARDOWN =====
+\===== TEAM 4 ENVIRONMENT TEARDOWN =====
 
 Cluster: myapp
 Subnet: 100.97.4.0/24
@@ -957,13 +908,11 @@ TEAM 4 TEARDOWN: PASS
 ```
 
 ### Verify Final Teardown
-
 ```bash
 k3d cluster list
 ```
 
 ### Expected Result
-
 The `myapp` cluster is absent.
 
 All other active teams' clusters remain untouched.
@@ -971,7 +920,6 @@ All other active teams' clusters remain untouched.
 ---
 
 # Demonstration Conclusion
-
 Team 4 demonstrated the ability to:
 
 - Validate the health of the original environment.
@@ -985,7 +933,6 @@ Team 4 demonstrated the ability to:
 ---
 
 # Rehearsal Validation Results
-
 **Rehearsal Date:** December 6, 2026
 
 **Tested Git Commit:**
@@ -1020,7 +967,6 @@ Team 4 demonstrated the ability to:
 | Final rehearsal teardown | Pending |
 
 ## Known Limitations
-
 - Rehearsal performance benefited from cached Docker layers.
 - A completely cold rebuild on a separate VM remains unverified.
 - The rebuild creates a fresh database with seeded records.
@@ -1034,16 +980,12 @@ Team 4 demonstrated the ability to:
 - Ansible and OpenTofu are retained as reference artifacts
   and are not executed by the shared-VM rebuild workflow.
 
-
 ## System Architecture
 ![IncidentCommand Architecture](images/appArchitecture.png)
 ![kubernetes](images/kubernetes.png)
 ![workflow](images/workflow.png)
 
-
-
 ## Team Members
-
 | Name | Email | GitHub Username | Current Role |
 | ---- | ----- | --------------- | ------------ | 
 | **Abdikarim** | Abdibmoha32@gmail.com | Abdibmoha32-star | Developer |
@@ -1058,7 +1000,6 @@ Team 4 demonstrated the ability to:
 - [Github Project](https://github.com/users/LincolnKoskela/projects/3)
 
 ## Google Docs
-
 | Sprint # | Week | Doc | Sections | 
 | -------- | ---- | --- | ---------| 
 | Sprint 1 | Week 1 | [Sprint 1](https://docs.google.com/document/d/18M1M-BXXiRc-_oAEJzN-DMDf3LAYOGaXO1BtKQHledY/edit?tab=t.0) | Lab 1 part 1 & 2 |
@@ -1072,6 +1013,4 @@ Team 4 demonstrated the ability to:
 | Sprint 4 | Week 8 | [Sprint 4](https://docs.google.com/document/d/1CogcPh87iZO-TxHJpWODKy0XHAYlg9g3YzIMFPQrhAY/edit?tab=t.0)| Lab 8 | 
 | Sprint 5 | Week 9 | [Sprint 5](https://docs.google.com/document/d/1P-bKz5P54iprmh2mg6cExDBpPSflPwgaV23OFkp11FE/edit?tab=t.0)| Lab 9 | 
 | ADR | Week 10 | [ADR](https://docs.google.com/document/d/1igUm3zDheRvD3wfvUPrWKN9EocW_JxHORnXmw9tPxXc/edit?tab=t.0) | Challenge Kickoff |
-
-
 

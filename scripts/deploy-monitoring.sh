@@ -14,9 +14,24 @@ fi
 
 echo "===== CONFIGURING HELM ====="
 
-helm repo add prometheus-community \
-    https://prometheus-community.github.io/helm-charts \
-    --force-update
+for attempt in 1 2 3; do
+    echo "Helm repository connection attempt $attempt/3"
+
+    if helm repo add prometheus-community \
+        https://prometheus-community.github.io/helm-charts \
+        --force-update; then
+        echo "Helm repository configured successfully."
+        break
+    fi
+
+    if [ "$attempt" -eq 3 ]; then
+        echo "ERROR: Helm repository connection failed after 3 attempts."
+        exit 1
+    fi
+
+    echo "Connection failed. Retrying in 5 seconds..."
+    sleep 5
+done
 
 echo "===== DEPLOYING PROMETHEUS ====="
 

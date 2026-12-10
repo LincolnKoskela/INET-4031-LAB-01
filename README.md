@@ -43,7 +43,7 @@ These results are from the December 6, 2026 rehearsal documented below, not live
 | Cluster | `myapp` |
 | Kubernetes context | `k3d-myapp` |
 | Assigned subnet | `100.97.4.0/24` |
-| GitHub branch | `capstone-cybersecurity` |
+| GitHub branch | `main` |
 | Demonstration duration | 15–20 minutes |
 
 ## Quick Navigation
@@ -86,7 +86,7 @@ cd "$HOME"
 
 DEMO_DIR="$HOME/team4-demo-$(date +%Y%m%d-%H%M%S)"
 
-git clone --branch capstone-cybersecurity \
+git clone --branch main \
     git@github.com:LincolnKoskela/INET-4031-LAB-01.git \
     "$DEMO_DIR"
 
@@ -503,7 +503,7 @@ cd "$HOME"
 
 REBUILD_DIR="$HOME/team4-rebuild-$(date +%Y%m%d-%H%M%S)"
 
-git clone --branch capstone-cybersecurity \
+git clone --branch main \
     git@github.com:LincolnKoskela/INET-4031-LAB-01.git \
     "$REBUILD_DIR"
 

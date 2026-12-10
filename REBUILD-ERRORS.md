@@ -1,179 +1,268 @@
 # Rebuild Errors and Recovery
 
-This document provides troubleshooting and recovery procedures for
-deployment issues encountered during automated rebuild rehearsals.
+This document provides immediate recovery commands and additional
+troubleshooting procedures for issues encountered during rebuild rehearsals.
 
-The objective is to identify the cause of a failure, recover the
-affected component, and resume the rebuild without unnecessarily
-destroying the environment.
+If the automated rebuild fails, remain in the current rebuild repository.
+Do not destroy the cluster or restart the entire rebuild unnecessarily.
 
----
+## Quick Navigation
 
-## Initial Troubleshooting
-
-If the automated rebuild fails, do not immediately rerun `rebuild.sh`
-or destroy the environment.
-
-Remain in the current rebuild repository.
-
-### Step 1 — Identify the Failed Stage
-
-```bash
-tail -n 60 "$HOME/team4-demo-rebuild.log"
-```
-
-Search for common errors:
-
-```bash
-grep -inE 'error|failed|timeout|deadline|fatal' \
-    "$HOME/team4-demo-rebuild.log" | tail -20
-```
-
-### Step 2 — Verify the Environment
-
-```bash
-pwd
-
-git rev-parse --short HEAD
-
-k3d cluster list
-
-kubectl --context k3d-myapp get nodes
-
-kubectl --context k3d-myapp get pods -A
-
-kubectl --context k3d-myapp get deployments -A
-```
-
-Expected:
-
-- The current directory is the fresh rebuild repository.
-- The `myapp` cluster exists.
-- Kubernetes nodes are Ready.
-- Previously deployed components remain operational.
-
-### Step 3 — Check Available Resources
-
-```bash
-free -h
-
-df -h /
-
-docker stats --no-stream
-
-kubectl --context k3d-myapp get events -A \
-    --sort-by='.lastTimestamp' | tail -30
-```
-
-Look for:
-
-- Insufficient memory.
-- Insufficient disk space.
-- Failed scheduling.
-- Failed image downloads.
-- Persistent storage provisioning errors.
-- Container restarts.
-
-> **Safety:** Only operate on Team 4's `myapp` cluster.
-> Do not restart shared services, prune Docker resources, delete
-> persistent storage, or modify another team's environment.
+- [Quick Recovery — Helm Timeout](#1-quick-recovery--helm-timeout)
+- [Quick Recovery — PostgreSQL Timeout](#2-quick-recovery--postgresql-timeout)
+- [Detailed Troubleshooting — Helm](#3-detailed-troubleshooting--helm)
+- [Detailed Troubleshooting — PostgreSQL](#4-detailed-troubleshooting--postgresql)
+- [Validation Results](#5-validation-results)
 
 ---
 
-# 1. Helm Repository Connection Timeout
+# 1. Quick Recovery — Helm Timeout
 
-## Problem
+**Problem:** Helm timed out connecting to the Prometheus repository,
+interrupting the automated rebuild during monitoring deployment.
 
-During a rehearsal, Helm timed out connecting to the Prometheus
-repository, stopping the automated rebuild during monitoring deployment.
-
-Example error:
-
-```text
-context deadline exceeded
-```
-
-## Implemented Solution
-
-Added retry logic to attempt the repository connection up to three
-times before failing.
+**Solution:** Implemented three automated repository connection attempts.
 
 **Commit:** `b9ce312` — Add retry logic for Helm repository connection.
 
----
+## Immediate Recovery
 
-## Troubleshooting Step 1 — Check Monitoring Status
+If the rebuild fails during monitoring deployment due to a Helm
+connection timeout, copy and paste the entire block below.
+
+This retries monitoring deployment and completes the remaining
+rebuild stages.
 
 ```bash
-helm list --kube-context k3d-myapp \
-    --namespace monitoring --all
+(
+    set -Eeuo pipefail
+    umask 077
 
-kubectl --context k3d-myapp get pods \
-    --namespace monitoring
+    export TEAM_REPO_REMOTE="git@github.com:LincolnKoskela/INET-4031-LAB-01.git"
 
-kubectl --context k3d-myapp get deployments \
-    --namespace monitoring
+    if [ -x "$HOME/cybersecurity-governance-venv/bin/checkov" ]; then
+        export CHECKOV="$HOME/cybersecurity-governance-venv/bin/checkov"
+        export PATH="$HOME/cybersecurity-governance-venv/bin:$PATH"
+    fi
+
+    echo "=== Resuming Monitoring Deployment ==="
+    ./scripts/deploy-monitoring.sh
+
+    echo "=== Deploying Backup Infrastructure ==="
+    ./scripts/deploy-backup.sh
+    ./scripts/backup-database.sh
+
+    echo "=== Verifying Application ==="
+    APP_IP=$(kubectl --context k3d-myapp get svc nginx \
+        -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
+
+    curl -fsS "http://$APP_IP/health"
+    echo
+
+    echo "=== Collecting Security Evidence ==="
+    AUDIT_LOG=$(mktemp)
+
+    ./capstone/cybersecurity-governance/collect-evidence.sh \
+        | tee "$AUDIT_LOG"
+
+    EVIDENCE=$(sed -n 's/^Evidence directory:[[:space:]]*//p' \
+        "$AUDIT_LOG" | tail -n 1)
+
+    test -n "$EVIDENCE"
+    test -d "$EVIDENCE"
+
+    ./scripts/validate-evidence.sh "$EVIDENCE"
+
+    echo "=== Running Environment Checkpoint ==="
+    ./checkpoint.sh
+
+    echo "=== REBUILD RECOVERY COMPLETE ==="
+)
 ```
 
-If the monitoring namespace does not exist, the failure may have
-occurred before monitoring resources were created.
+### Expected Result
 
-If monitoring resources already exist, inspect their status before
-attempting another deployment.
+- Monitoring successfully deployed.
+- Database backup created.
+- Application health check passed.
+- Security evidence validation passed.
+- Environment checkpoint passed.
+
+This recovery approach previously succeeded during rehearsal.
+
+If recovery fails, proceed to Section 3.
 
 ---
 
-## Troubleshooting Step 2 — Verify DNS Resolution
+# 2. Quick Recovery — PostgreSQL Timeout
+
+**Problem:** Persistent storage provisioning and PostgreSQL image
+downloads exceeded the original 120-second deployment timeout.
+
+Additional investigation identified an incorrect database health
+probe and a potential storage conflict during rolling updates.
+
+**Solution:**
+
+- Increased the database deployment timeout to 240 seconds.
+- Corrected the database health probe to reference `statustracker`.
+- Changed the database deployment strategy to `Recreate`.
+
+**Commit:** `a510370` — Improve PostgreSQL deployment reliability.
+
+## Immediate Recovery
+
+Use this procedure only if the rebuild failed during the database
+rollout, before Flask deployment.
+
+The following commands wait for PostgreSQL to become available,
+verify the database deployment strategy, and resume the remaining
+rebuild stages.
+
+Do not execute this procedure if database logs indicate storage
+corruption or multiple instances accessing the same volume.
+
+```bash
+(
+    set -Eeuo pipefail
+    umask 077
+
+    export TEAM_REPO_REMOTE="git@github.com:LincolnKoskela/INET-4031-LAB-01.git"
+
+    if [ -x "$HOME/cybersecurity-governance-venv/bin/checkov" ]; then
+        export CHECKOV="$HOME/cybersecurity-governance-venv/bin/checkov"
+        export PATH="$HOME/cybersecurity-governance-venv/bin:$PATH"
+    fi
+
+    echo "=== Checking Database Deployment ==="
+
+    kubectl --context k3d-myapp get pods -l app=db
+    kubectl --context k3d-myapp get pvc
+
+    STRATEGY=$(kubectl --context k3d-myapp get deployment db \
+        -o jsonpath='{.spec.strategy.type}')
+
+    if [ "$STRATEGY" != "Recreate" ]; then
+        echo "Unexpected database deployment strategy. Stopping."
+        exit 1
+    fi
+
+    echo "=== Waiting for PostgreSQL ==="
+
+    kubectl --context k3d-myapp \
+        rollout status deployment/db --timeout=240s
+
+    kubectl --context k3d-myapp exec deployment/db -- \
+        pg_isready -U appuser -d statustracker
+
+    echo "=== Verifying Database Connectivity ==="
+
+    kubectl --context k3d-myapp exec deployment/db -- \
+        psql -U appuser -d statustracker \
+        -v ON_ERROR_STOP=1 -c 'SELECT 1;'
+
+    echo "=== Resuming Application Deployment ==="
+
+    ./scripts/deploy-app.sh
+
+    echo "=== Checking Database Records ==="
+
+    ROWS=$(kubectl --context k3d-myapp exec deployment/db -- \
+        psql -U appuser -d statustracker \
+        -v ON_ERROR_STOP=1 \
+        -tAc 'SELECT COUNT(*) FROM incidents;')
+
+    if [[ ! "$ROWS" =~ ^[0-9]+$ ]]; then
+        echo "Invalid database record count. Stopping."
+        exit 1
+    fi
+
+    if [ "$ROWS" -eq 0 ]; then
+        echo "=== Seeding Database ==="
+
+        kubectl --context k3d-myapp exec deployment/flask -- \
+            python3 /app/seed.py --rows 50000
+
+    elif [ "$ROWS" -lt 50000 ]; then
+        echo "Partial dataset detected. Investigate before reseeding."
+        exit 1
+    else
+        echo "Database already contains sufficient records."
+    fi
+
+    echo "=== Optimizing Database ==="
+    ./scripts/optimize-database.sh
+
+    echo "=== Deploying Monitoring ==="
+    ./scripts/deploy-monitoring.sh
+
+    echo "=== Deploying Backup Infrastructure ==="
+    ./scripts/deploy-backup.sh
+    ./scripts/backup-database.sh
+
+    echo "=== Verifying Application ==="
+
+    APP_IP=$(kubectl --context k3d-myapp get svc nginx \
+        -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
+
+    curl -fsS "http://$APP_IP/health"
+    echo
+
+    echo "=== Collecting Security Evidence ==="
+
+    AUDIT_LOG=$(mktemp)
+
+    ./capstone/cybersecurity-governance/collect-evidence.sh \
+        | tee "$AUDIT_LOG"
+
+    EVIDENCE=$(sed -n 's/^Evidence directory:[[:space:]]*//p' \
+        "$AUDIT_LOG" | tail -n 1)
+
+    test -n "$EVIDENCE"
+    test -d "$EVIDENCE"
+
+    ./scripts/validate-evidence.sh "$EVIDENCE"
+
+    echo "=== Running Environment Checkpoint ==="
+    ./checkpoint.sh
+
+    echo "=== REBUILD RECOVERY COMPLETE ==="
+)
+```
+
+### Expected Result
+
+- PostgreSQL successfully deployed.
+- Flask and Nginx successfully deployed.
+- At least 50,000 incident records available.
+- Monitoring successfully deployed.
+- Database backup created.
+- Security evidence validation passed.
+- Environment checkpoint passed.
+
+If monitoring fails during this recovery, use the Helm recovery
+procedure in Section 1.
+
+If PostgreSQL remains unhealthy, proceed to Section 4.
+
+---
+
+# 3. Detailed Troubleshooting — Helm
+
+Use these procedures only if the immediate recovery fails.
+
+## Step 1 — Check Repository Connectivity
 
 ```bash
 getent hosts prometheus-community.github.io
 
-getent hosts github.com
-```
-
-Expected:
-
-Both hostnames resolve to IP addresses.
-
-If neither hostname resolves, the issue may involve DNS or external
-network connectivity rather than Helm itself.
-
-Inspect the current DNS configuration:
-
-```bash
-cat /etc/resolv.conf
-
-ip route
-```
-
-Do not modify shared DNS or network settings during the demonstration.
-
----
-
-## Troubleshooting Step 3 — Verify Repository Connectivity
-
-```bash
 curl -I --connect-timeout 10 --max-time 30 \
     https://prometheus-community.github.io/helm-charts/index.yaml
 ```
 
-Expected:
+Expected: Successful DNS resolution and HTTP 200.
 
-```text
-HTTP/2 200
-```
-
-An HTTP 200 response confirms that the repository index is reachable.
-
-To verify that the complete repository index can be downloaded:
-
-```bash
-curl -fsSL --connect-timeout 10 --max-time 60 \
-    https://prometheus-community.github.io/helm-charts/index.yaml \
-    -o /dev/null
-```
-
-If the download fails, retry the connection:
+If connectivity fails, retry the repository download:
 
 ```bash
 curl -fsSL \
@@ -185,68 +274,57 @@ curl -fsSL \
     -o /dev/null
 ```
 
-If the connection remains unavailable, stop and investigate the
-external connectivity issue.
+If connectivity is restored, proceed to Step 2.
 
-Do not disable TLS certificate verification.
-
----
-
-## Troubleshooting Step 4 — Verify Helm Repository Configuration
-
-```bash
-helm repo list
-```
-
-Register or refresh the Prometheus repository:
+## Step 2 — Refresh Helm Repository
 
 ```bash
 helm repo add prometheus-community \
     https://prometheus-community.github.io/helm-charts \
     --force-update
-```
 
-Update the repository index:
-
-```bash
 helm repo update prometheus-community
-```
 
-Verify that the required chart is available:
-
-```bash
 helm search repo prometheus-community/prometheus \
     --version 29.35.0
 ```
 
-Verify that Helm can retrieve the chart metadata:
+Verify that the required chart can be retrieved:
 
 ```bash
 helm show chart prometheus-community/prometheus \
     --version 29.35.0
 ```
 
-If these commands succeed, retry monitoring deployment.
+If successful, rerun the immediate Helm recovery block in Section 1.
 
----
+## Step 3 — Inspect Monitoring Deployment
 
-## Troubleshooting Step 5 — Retry Monitoring Deployment
+If Helm can access the repository but monitoring fails to deploy:
 
 ```bash
-time ./scripts/deploy-monitoring.sh
+helm list --kube-context k3d-myapp \
+    -n monitoring --all
+
+kubectl --context k3d-myapp get pods -n monitoring
+
+kubectl --context k3d-myapp get deployments -n monitoring
+
+kubectl --context k3d-myapp get events -n monitoring \
+    --sort-by='.lastTimestamp' | tail -30
 ```
 
-Verify the deployment:
+Inspect container logs:
 
 ```bash
 kubectl --context k3d-myapp \
-    get pods -n monitoring
-
-kubectl --context k3d-myapp \
-    get deployments -n monitoring
+    logs deployment/prometheus-server \
+    -n monitoring --all-containers=true --tail=50
 ```
 
-Wait for the monitoring deployments:
+## Step 4 — Allow Additional Deployment Time
+
+If monitoring pods are still initializing:
 
 ```bash
 kubectl --context k3d-myapp \
@@ -258,66 +336,7 @@ kubectl --context k3d-myapp \
     -n monitoring --timeout=180s
 ```
 
-If both deployments become available, proceed to the remaining
-rebuild stages.
-
----
-
-## Troubleshooting Step 6 — Monitoring Pods Are Not Ready
-
-If Helm successfully installs the chart but the monitoring pods
-remain unhealthy, inspect the Kubernetes events:
-
-```bash
-kubectl --context k3d-myapp \
-    get events -n monitoring \
-    --sort-by='.lastTimestamp' | tail -30
-```
-
-Inspect the Prometheus pods:
-
-```bash
-kubectl --context k3d-myapp \
-    describe pods -n monitoring
-```
-
-Inspect Prometheus logs:
-
-```bash
-kubectl --context k3d-myapp \
-    logs deployment/prometheus-server \
-    -n monitoring --all-containers=true --tail=50
-```
-
-Common conditions:
-
-| Condition | Potential Cause | Action |
-|---|---|---|
-| Pending | Insufficient resources or scheduling delay | Inspect pod events |
-| ImagePullBackOff | Image registry connection failure | Verify registry connectivity |
-| ErrImagePull | Image download failure | Inspect image pull events |
-| CrashLoopBackOff | Container configuration or startup failure | Inspect container logs |
-| Running but not Ready | Initialization or readiness probe delay | Inspect probes and wait for rollout |
-
-If the issue involves an image download, test registry connectivity:
-
-```bash
-curl -I --connect-timeout 10 --max-time 30 \
-    https://registry-1.docker.io/v2/
-```
-
-An HTTP 401 response is normal for an unauthenticated Docker
-registry request and confirms that the endpoint is reachable.
-
-After connectivity is restored, Kubernetes should automatically
-retry failed image downloads.
-
-Do not repeatedly uninstall and reinstall monitoring while
-Kubernetes is still initializing the deployment.
-
----
-
-## Troubleshooting Step 7 — Verify Monitoring Functionality
+## Step 5 — Verify Monitoring Functionality
 
 ```bash
 kubectl --context k3d-myapp get --raw \
@@ -342,122 +361,39 @@ Expected rehearsal result:
 }
 ```
 
-Prometheus may require additional time to discover and scrape
-all targets immediately after deployment.
+Allow additional time for Prometheus to discover and scrape targets.
+
+If monitoring is healthy, use the remaining backup and evidence
+commands from Section 1.
 
 ---
 
-## Resume Rebuild After Monitoring Recovery
+# 4. Detailed Troubleshooting — PostgreSQL
 
-Once monitoring is healthy, execute the remaining rebuild stages.
+Use these procedures only if the immediate recovery fails.
 
-```bash
-(
-    set -Eeuo pipefail
-    umask 077
-
-    export TEAM_REPO_REMOTE="git@github.com:LincolnKoskela/INET-4031-LAB-01.git"
-
-    if [ -x "$HOME/cybersecurity-governance-venv/bin/checkov" ]; then
-        export CHECKOV="$HOME/cybersecurity-governance-venv/bin/checkov"
-        export PATH="$HOME/cybersecurity-governance-venv/bin:$PATH"
-    fi
-
-    ./scripts/deploy-backup.sh
-    ./scripts/backup-database.sh
-
-    APP_IP=$(kubectl --context k3d-myapp get svc nginx \
-        -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
-
-    test -n "$APP_IP"
-
-    curl -fsS "http://$APP_IP/health"
-
-    AUDIT_LOG=$(mktemp)
-
-    ./capstone/cybersecurity-governance/collect-evidence.sh \
-        | tee "$AUDIT_LOG"
-
-    EVIDENCE=$(sed -n 's/^Evidence directory:[[:space:]]*//p' \
-        "$AUDIT_LOG" | tail -n 1)
-
-    if [ -z "$EVIDENCE" ] || [ ! -d "$EVIDENCE" ]; then
-        echo "Could not identify the newly generated evidence directory."
-        echo "Inspect the audit output: $AUDIT_LOG"
-        exit 1
-    fi
-
-    ./scripts/validate-evidence.sh "$EVIDENCE"
-
-    ./checkpoint.sh
-)
-```
-
-Expected:
-
-```text
-SECURITY EVIDENCE VALIDATION: PASS
-```
-
-The environment checkpoint should also pass.
-
-If monitoring fails again or external connectivity cannot be
-restored, stop and report the failure.
-
----
-
-# 2. PostgreSQL Deployment Timeout
-
-## Problem
-
-Persistent storage provisioning and the PostgreSQL image download
-exceeded the original 120-second deployment timeout.
-
-During recovery, we also discovered an incorrect database health
-probe and a potential storage conflict caused by the rolling
-update strategy.
-
-## Implemented Solution
-
-- Increased the database deployment timeout from 120 to 240 seconds.
-- Corrected the database health probe to reference `statustracker`.
-- Changed the PostgreSQL deployment strategy from `RollingUpdate`
-  to `Recreate` to prevent overlapping database instances.
-
-**Commit:** `a510370` — Improve PostgreSQL deployment reliability.
-
----
-
-## Troubleshooting Step 1 — Inspect Database Status
+## Step 1 — Identify the Database Failure
 
 ```bash
 kubectl --context k3d-myapp get pods -l app=db -o wide
 
-kubectl --context k3d-myapp get deployment db
-
 kubectl --context k3d-myapp get pvc
 
 kubectl --context k3d-myapp describe pods -l app=db
-```
 
-Inspect recent Kubernetes events:
-
-```bash
 kubectl --context k3d-myapp get events \
     --sort-by='.lastTimestamp' | tail -30
 ```
 
-Identify whether the database is:
+| Condition | Potential Cause |
+|---|---|
+| Pending | Storage provisioning or scheduling delay |
+| ContainerCreating | Image download or volume mounting |
+| ImagePullBackOff | Image registry connection failure |
+| CrashLoopBackOff | Database startup or storage failure |
+| Running but not Ready | Database initialization or probe failure |
 
-- Waiting for persistent storage.
-- Downloading its container image.
-- Initializing PostgreSQL.
-- Failing its health probes.
-- Experiencing container crashes.
-
----
-
-## Troubleshooting Step 2 — Verify Persistent Storage
+## Step 2 — Check Persistent Storage
 
 ```bash
 kubectl --context k3d-myapp get pvc
@@ -466,209 +402,125 @@ kubectl --context k3d-myapp describe pvc
 
 kubectl --context k3d-myapp get storageclass
 
-kubectl --context k3d-myapp get pv
-```
-
-Expected:
-
-The database persistent volume claim should report:
-
-```text
-Bound
-```
-
-If the persistent volume claim reports `Pending`, inspect
-its events for provisioning or scheduling errors.
-
-Inspect the storage provisioner:
-
-```bash
-kubectl --context k3d-myapp \
-    get pods -n kube-system
-```
-
-```bash
 kubectl --context k3d-myapp \
     logs deployment/local-path-provisioner \
     -n kube-system --tail=50
 ```
 
-If provisioning is progressing normally, allow additional
-time for the storage claim to become available.
+Expected: Database persistent volume claim is `Bound`.
+
+If storage provisioning is progressing normally, allow
+additional deployment time:
 
 ```bash
 kubectl --context k3d-myapp \
     rollout status deployment/db --timeout=240s
 ```
 
-> **Warning:** Never delete the database PVC as a routine
-> troubleshooting step. This may permanently destroy database data.
+Do not delete the persistent volume claim.
 
----
+## Step 3 — Recover Failed Image Downloads
 
-## Troubleshooting Step 3 — Verify PostgreSQL Image Availability
-
-Identify the configured PostgreSQL image:
-
-```bash
-kubectl --context k3d-myapp get deployment db \
-    -o jsonpath='{.spec.template.spec.containers[*].image}'
-
-echo
-```
-
-Inspect image download events:
-
-```bash
-kubectl --context k3d-myapp describe pods -l app=db \
-    | tail -40
-```
-
-If the pod reports `ErrImagePull` or `ImagePullBackOff`,
-verify Docker registry connectivity:
+If the database reports `ImagePullBackOff` or `ErrImagePull`,
+verify registry connectivity:
 
 ```bash
 curl -I --connect-timeout 10 --max-time 30 \
     https://registry-1.docker.io/v2/
 ```
 
-If connectivity is available but Kubernetes continues to
-experience image download problems, the configured database
-image can be downloaded and imported into Team 4's cluster.
+An HTTP 401 response is normal for an unauthenticated request.
+
+Download and import the configured database image into
+Team 4's cluster:
 
 ```bash
-DB_IMAGE=$(kubectl --context k3d-myapp get deployment db \
-    -o jsonpath='{.spec.template.spec.containers[0].image}')
+(
+    set -Eeuo pipefail
 
-echo "Database image: $DB_IMAGE"
-```
+    DB_IMAGE=$(kubectl --context k3d-myapp get deployment db \
+        -o jsonpath='{.spec.template.spec.containers[0].image}')
 
-```bash
-docker pull "$DB_IMAGE" && \
+    test -n "$DB_IMAGE"
+
+    echo "Downloading: $DB_IMAGE"
+
+    docker pull "$DB_IMAGE"
+
     k3d image import "$DB_IMAGE" -c myapp
+
+    kubectl --context k3d-myapp \
+        rollout status deployment/db --timeout=240s
+)
 ```
 
-Wait for the database rollout:
+If the database becomes ready, rerun the immediate PostgreSQL
+recovery block in Section 2.
 
-```bash
-kubectl --context k3d-myapp \
-    rollout status deployment/db --timeout=240s
-```
-
-This imports the image into Team 4's cluster without
-recreating the environment.
-
----
-
-## Troubleshooting Step 4 — Inspect PostgreSQL Logs
+## Step 4 — Inspect Database Logs
 
 ```bash
 kubectl --context k3d-myapp \
     logs deployment/db --tail=60
 ```
 
-If the database container has restarted:
+If the container has restarted:
 
 ```bash
 kubectl --context k3d-myapp \
     logs deployment/db --previous --tail=60
 ```
 
-Common log messages:
-
 | Log Message | Potential Meaning |
 |---|---|
-| database system is ready to accept connections | PostgreSQL is operational |
-| database "appuser" does not exist | Incorrect database health probe |
+| ready to accept connections | Database is operational |
+| database "appuser" does not exist | Incorrect probe or database reference |
+| database system is starting up | Initialization in progress |
 | password authentication failed | Credential mismatch |
-| database system is starting up | PostgreSQL initialization is in progress |
-| could not open file "postmaster.pid" | Potential storage or database process conflict |
+| postmaster.pid errors | Potential database process or storage conflict |
 | No space left on device | Insufficient disk space |
 
-Do not manually remove PostgreSQL lock files or database files.
+Do not manually remove PostgreSQL lock files.
 
----
-
-## Troubleshooting Step 5 — Verify Deployment Strategy
-
-Confirm that the database uses the corrected deployment strategy:
+## Step 5 — Verify Database Configuration
 
 ```bash
 kubectl --context k3d-myapp get deployment db \
     -o jsonpath='{.spec.strategy.type}'
 
 echo
+
+grep -n 'pg_isready' manifests/db-deployment.yaml
+
+kubectl --context k3d-myapp get pods -l app=db -o wide
 ```
 
-Expected:
+Expected deployment strategy:
 
 ```text
 Recreate
 ```
 
-Inspect the database pods:
-
-```bash
-kubectl --context k3d-myapp get pods -l app=db -o wide
-```
-
-Only one active PostgreSQL instance should be using the
-database's persistent storage.
-
-Verify the repository contains the corrected configuration:
-
-```bash
-grep -A 3 'strategy:' manifests/db-deployment.yaml
-```
-
-Expected:
-
-```yaml
-strategy:
-  type: Recreate
-```
-
-If the repository configuration is correct but the live
-deployment still uses `RollingUpdate`, stop and investigate
-why the latest manifest was not applied.
-
-Do not initiate another database rollout while multiple
-database instances may be accessing the same persistent volume.
-
----
-
-## Troubleshooting Step 6 — Verify Database Health Probes
-
-Inspect the configured health probes:
-
-```bash
-kubectl --context k3d-myapp get deployment db -o json \
-    | jq '.spec.template.spec.containers[] |
-        {
-            name,
-            readinessProbe,
-            livenessProbe,
-            startupProbe
-        }'
-```
-
-Verify that the repository references the correct database:
-
-```bash
-grep -n 'pg_isready' manifests/db-deployment.yaml
-```
-
-The corrected probe should reference:
+Expected database probe:
 
 ```bash
 pg_isready -U appuser -d statustracker
 ```
 
-Test PostgreSQL readiness directly:
+Only one active PostgreSQL instance should access the database volume.
+
+If the deployment strategy is incorrect or multiple database
+instances are accessing the same volume, stop and investigate.
+
+## Step 6 — Verify Database Connectivity
 
 ```bash
 kubectl --context k3d-myapp exec deployment/db -- \
     pg_isready -U appuser -d statustracker
+
+kubectl --context k3d-myapp exec deployment/db -- \
+    psql -U appuser -d statustracker \
+    -v ON_ERROR_STOP=1 -c 'SELECT 1;'
 ```
 
 Expected:
@@ -677,418 +529,37 @@ Expected:
 accepting connections
 ```
 
-Note that `pg_isready` confirms server readiness but does not
-fully validate database authentication or application schema.
+If both commands succeed and Flask has not yet been deployed,
+rerun the immediate PostgreSQL recovery block in Section 2.
 
----
+## Step 7 — Check Available Resources
 
-## Troubleshooting Step 7 — Verify Database Credentials
-
-Confirm that the application credentials secret exists:
+If deployment continues to fail:
 
 ```bash
-kubectl --context k3d-myapp get secret flask-credentials
+free -h
+
+df -h /
+
+docker stats --no-stream
+
+kubectl --context k3d-myapp get nodes
 ```
 
-Inspect only the names of the configured secret keys:
+Look for insufficient memory, disk space, or unavailable nodes.
 
-```bash
-kubectl --context k3d-myapp get secret flask-credentials \
-    -o json | jq '.data | keys'
-```
-
-Inspect the database deployment's secret references:
-
-```bash
-kubectl --context k3d-myapp get deployment db -o json \
-    | jq '.spec.template.spec.containers[] |
-        {name, envFrom}'
-```
-
-Test database authentication using the database container's
-configured credentials:
-
-```bash
-kubectl --context k3d-myapp exec deployment/db -- \
-    sh -c 'PGPASSWORD="$POSTGRES_PASSWORD" \
-    psql -h 127.0.0.1 -U appuser -d statustracker \
-    -tAc "SELECT 1;"'
-```
-
-Expected:
-
-```text
-1
-```
-
-If authentication fails, investigate the secret configuration
-and existing database initialization state.
-
-Do not regenerate credentials against an already initialized
-database without a planned credential rotation procedure.
-
-> **Security:** Never print decoded passwords, secret values,
-> or database connection strings during the live demonstration.
-
----
-
-## Troubleshooting Step 8 — Verify Database Readiness
-
-Wait for the database deployment:
-
-```bash
-kubectl --context k3d-myapp \
-    rollout status deployment/db --timeout=240s
-```
-
-Verify the database pod:
-
-```bash
-kubectl --context k3d-myapp get pods -l app=db
-```
-
-Verify PostgreSQL readiness:
-
-```bash
-kubectl --context k3d-myapp exec deployment/db -- \
-    pg_isready -U appuser -d statustracker
-```
-
-Verify database connectivity:
-
-```bash
-kubectl --context k3d-myapp exec deployment/db -- \
-    psql -U appuser -d statustracker -c 'SELECT 1;'
-```
-
-Expected:
-
-```text
-deployment "db" successfully rolled out
-```
-
-The database pod should report `Running` and `1/1` Ready.
-
-If these checks succeed, and the original rebuild failure
-occurred before Flask deployment, resume application deployment.
-
----
-
-## Resume Rebuild After Database Recovery
-
-### Step 1 — Resume Application Deployment
-
-```bash
-time ./scripts/deploy-app.sh
-```
-
-Verify application deployment:
-
-```bash
-kubectl --context k3d-myapp get deployments
-
-kubectl --context k3d-myapp get pods
-
-kubectl --context k3d-myapp \
-    rollout status deployment/flask --timeout=180s
-
-kubectl --context k3d-myapp \
-    rollout status deployment/nginx --timeout=180s
-```
-
-Verify the application endpoint:
-
-```bash
-APP_IP=$(kubectl --context k3d-myapp get svc nginx \
-    -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
-
-echo "Application endpoint: http://$APP_IP"
-
-curl -fsS "http://$APP_IP/health"
-
-echo
-```
-
-Expected:
-
-```json
-{"status":"ok"}
-```
-
----
-
-### Step 2 — Verify Database Schema
-
-Check whether the application successfully initialized
-the incidents table:
-
-```bash
-kubectl --context k3d-myapp exec deployment/db -- \
-    psql -U appuser -d statustracker \
-    -c "SELECT to_regclass('public.incidents');"
-```
-
-Expected:
-
-```text
-incidents
-```
-
-If the incidents table is missing, inspect the Flask logs:
-
-```bash
-kubectl --context k3d-myapp \
-    logs deployment/flask --tail=60
-```
-
-Inspect the Flask pods:
-
-```bash
-kubectl --context k3d-myapp \
-    describe pods -l app=flask
-```
-
-Do not manually create the incidents table to bypass
-application initialization errors.
-
----
-
-### Step 3 — Verify and Seed Database Records
-
-Check the existing record count:
-
-```bash
-kubectl --context k3d-myapp exec deployment/db -- \
-    psql -U appuser -d statustracker \
-    -c 'SELECT COUNT(*) FROM incidents;'
-```
-
-Seed the database only if the incidents table is empty:
-
-```bash
-(
-    set -Eeuo pipefail
-
-    ROWS=$(kubectl --context k3d-myapp exec deployment/db -- \
-        psql -U appuser -d statustracker \
-        -tAc 'SELECT COUNT(*) FROM incidents;')
-
-    echo "Current incident count: $ROWS"
-
-    if [ "$ROWS" -eq 0 ]; then
-        kubectl --context k3d-myapp exec deployment/flask -- \
-            python3 /app/seed.py --rows 50000
-    elif [ "$ROWS" -lt 50000 ]; then
-        echo "Partial dataset detected. Investigate before reseeding."
-        exit 1
-    else
-        echo "Database already contains sufficient records."
-    fi
-)
-```
-
-Verify the record count again:
-
-```bash
-kubectl --context k3d-myapp exec deployment/db -- \
-    psql -U appuser -d statustracker \
-    -c 'SELECT COUNT(*) FROM incidents;'
-```
-
-Expected:
-
-```text
-50000
-```
-
-An existing dataset containing more than 50,000 records
-may also be valid.
-
----
-
-### Step 4 — Optimize Database
-
-```bash
-./scripts/optimize-database.sh
-```
-
-Verify database indexes:
-
-```bash
-kubectl --context k3d-myapp exec deployment/db -- \
-    psql -U appuser -d statustracker \
-    -c "SELECT indexname FROM pg_indexes WHERE tablename='incidents';"
-```
-
-Expected indexes:
-
-```text
-incidents_pkey
-idx_incidents_status_created
-```
-
----
-
-### Step 5 — Deploy Monitoring and Backup
-
-```bash
-time ./scripts/deploy-monitoring.sh
-```
-
-If monitoring deployment fails, follow the Helm troubleshooting
-procedures in Section 1.
-
-Once monitoring is healthy:
-
-```bash
-./scripts/deploy-backup.sh && \
-    ./scripts/backup-database.sh
-```
-
-Expected:
-
-```text
-snapshot <snapshot-id> saved
-Database backup completed.
-```
-
----
-
-### Step 6 — Collect and Validate Security Evidence
-
-```bash
-(
-    set -Eeuo pipefail
-    umask 077
-
-    export TEAM_REPO_REMOTE="git@github.com:LincolnKoskela/INET-4031-LAB-01.git"
-
-    if [ -x "$HOME/cybersecurity-governance-venv/bin/checkov" ]; then
-        export CHECKOV="$HOME/cybersecurity-governance-venv/bin/checkov"
-        export PATH="$HOME/cybersecurity-governance-venv/bin:$PATH"
-    fi
-
-    AUDIT_LOG=$(mktemp)
-
-    ./capstone/cybersecurity-governance/collect-evidence.sh \
-        | tee "$AUDIT_LOG"
-
-    EVIDENCE=$(sed -n 's/^Evidence directory:[[:space:]]*//p' \
-        "$AUDIT_LOG" | tail -n 1)
-
-    if [ -z "$EVIDENCE" ] || [ ! -d "$EVIDENCE" ]; then
-        echo "Could not identify the newly generated evidence directory."
-        echo "Inspect the audit output: $AUDIT_LOG"
-        exit 1
-    fi
-
-    ./scripts/validate-evidence.sh "$EVIDENCE"
-
-    ./checkpoint.sh
-)
-```
-
-Expected:
-
-```text
-SECURITY EVIDENCE VALIDATION: PASS
-```
-
-If the evidence directory cannot be identified automatically,
-inspect the audit output and manually select the newly
-generated directory before running the validator.
-
-Do not validate evidence from a previous rehearsal.
-
----
-
-# 3. Final Recovery Verification
-
-After recovering from either deployment issue, verify the
-complete environment before continuing the demonstration.
-
-## Environment Checkpoint
-
-```bash
-time ./checkpoint.sh
-```
-
-## Kubernetes Workloads
-
-```bash
-kubectl --context k3d-myapp get pods -A
-
-kubectl --context k3d-myapp get deployments -A
-
-kubectl --context k3d-myapp get pvc -A
-```
-
-## Application Functionality
-
-```bash
-APP_IP=$(kubectl --context k3d-myapp get svc nginx \
-    -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
-
-curl -fsS "http://$APP_IP/health"
-
-echo
-
-curl -fsS "http://$APP_IP/incidents" | jq '.[0:3]'
-```
-
-## Database Persistence
-
-```bash
-kubectl --context k3d-myapp exec deployment/db -- \
-    psql -U appuser -d statustracker \
-    -c 'SELECT COUNT(*) FROM incidents;'
-```
-
-## Monitoring Functionality
-
-```bash
-kubectl --context k3d-myapp get --raw \
-    '/api/v1/namespaces/monitoring/services/prometheus-server:80/proxy/api/v1/targets' \
-    | jq '{
-        total: (.data.activeTargets | length),
-        healthy: ([.data.activeTargets[] |
-            select(.health == "up")] | length),
-        flask_healthy: ([.data.activeTargets[] |
-            select(.labels.service == "flask" and
-                   .health == "up")] | length)
-    }'
-```
-
-If all required checks pass, continue with the remaining
-demonstration steps in the main README.
-
----
-
-# 4. Quick Troubleshooting Reference
-
-| Symptom | First Command | Recovery Section |
-|---|---|---|
-| Helm connection timeout | `helm repo list` | Section 1 |
-| DNS resolution failure | `getent hosts prometheus-community.github.io` | Section 1 |
-| Monitoring pods unhealthy | `kubectl --context k3d-myapp get pods -n monitoring` | Section 1 |
-| Database rollout timeout | `kubectl --context k3d-myapp get pods -l app=db` | Section 2 |
-| Persistent storage pending | `kubectl --context k3d-myapp get pvc` | Section 2 |
-| Database image download failure | `kubectl --context k3d-myapp describe pods -l app=db` | Section 2 |
-| Database container restarting | `kubectl --context k3d-myapp logs deployment/db --previous` | Section 2 |
-| Database health probe failure | `kubectl --context k3d-myapp logs deployment/db --tail=60` | Section 2 |
-| Missing incidents table | `kubectl --context k3d-myapp logs deployment/flask --tail=60` | Section 2 |
-| Environment verification failure | `./checkpoint.sh` | Section 3 |
+Do not prune Docker resources or restart shared infrastructure.
 
 ---
 
 # 5. Validation Results
 
-Following the implemented reliability improvements, the automated
-rebuild completed successfully in 207 seconds.
+Following the reliability improvements, the automated rebuild
+completed successfully in 207 seconds.
 
 | Validation | Result |
 |---|---|
-| Automated rebuild | 207 seconds |
+| Automated rebuild | 3m 27s |
 | Running pods | 14/14 |
 | Container restarts | 0 |
 | Environment checkpoint | PASS |
@@ -1097,37 +568,37 @@ rebuild completed successfully in 207 seconds.
 | Critical image vulnerabilities | 0 |
 | Security evidence validation | PASS |
 
+## Final Verification
+
+After recovering from either issue:
+
+```bash
+time ./checkpoint.sh
+
+kubectl --context k3d-myapp get pods -A
+
+kubectl --context k3d-myapp get pvc -A
+```
+
+If the checkpoint passes, return to Step 5 of the main
+demonstration README.
+
 ---
 
-## Recovery Limitations
+## Recovery Limitations and Safety
 
-- Recovery commands assume the latest repository, correct Kubernetes
-  context, and installed rebuild prerequisites.
-- The Helm recovery procedure previously succeeded.
+- The Helm recovery approach previously succeeded during rehearsal.
 - The database recovery procedure with the latest fixes has not
   been independently tested.
-- Additional diagnostic procedures are contingency measures and
-  have not all been exercised during rehearsals.
-- External network outages may prevent recovery.
-- Database storage corruption requires further investigation and
-  potentially a controlled restoration procedure.
-- A manually resumed rebuild must be reported as a recovery rather
-  than an uninterrupted automated rebuild.
-
-## Stop Conditions
-
-Stop troubleshooting and investigate further if:
-
-- The Kubernetes context is incorrect.
-- Persistent storage reports corruption or conflicting access.
-- Multiple PostgreSQL instances are accessing the same volume.
-- Database authentication repeatedly fails.
-- External repository connectivity cannot be restored.
-- Required security validation checks fail.
-- Recovery would require modifying another team's environment.
-
-Do not bypass security controls or destroy persistent data
-to complete the demonstration.
+- Additional debugging procedures are contingency measures.
+- Commands assume the latest repository and installed prerequisites.
+- If evidence directory extraction fails, inspect the audit output
+  and validate only the newly generated evidence directory.
+- Never delete persistent storage to resolve a deployment timeout.
+- Never expose credentials or disable security controls.
+- Never modify another team's environment.
+- A manually resumed rebuild must be reported as a recovery,
+  rather than an uninterrupted automated rebuild.
 
 ---
 

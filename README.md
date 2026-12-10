@@ -26,13 +26,6 @@
 
 A Kubernetes-based incident tracking REST API integrating automated deployment, workload hardening, least-privilege access, network segmentation, monitoring, database backups, and compliance evidence collection.
 
-### Run highlights
-
-| Automated rebuild | Seeded incidents | RBAC checks | Network isolation | Critical image vulnerabilities |
-| :---: | :---: | :---: | :---: | :---: |
-| **172.643s** | **50,000** | **8/8 PASS** | **4/4 PASS** | **0** |
-
-These results are from the December 6, 2026 rehearsal documented below, not live status indicators.
 
 ### Environment Configuration
 

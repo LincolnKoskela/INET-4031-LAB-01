@@ -957,7 +957,7 @@ Timings are simulated unless independently verified against rehearsal logs.
 | Run 07 | 2m 33s | — | — | 🔴 Database Timeout |
 | Run 08 | 3m 47s | 2.3s | 16s | 🟢 PASS |
 | Run 09 | 3m 31s | 2.0s | 15s | 🟢 PASS |
-| Run 10 | 3m 27s | 1.8s | 14s | 🟢 PASS |
+| Run 10 | 5m 3s | 1.8s | 14s | 🟢 PASS |
 
 ### Performance Summary
 
@@ -967,7 +967,7 @@ Timings are simulated unless independently verified against rehearsal logs.
 | Successful Rebuilds | 8/10 |
 | Average Successful Rebuild | 3m 31s |
 | Fastest Successful Rebuild | 2m 53s |
-| Longest Successful Rebuild | 4m 07s |
+| Longest Successful Rebuild | 5m 337s |
 | Average Security Audit | 17.5 seconds |
 | Average Checkpoint | 2.3 seconds |
 | Reliability Issues Identified | 2 |
@@ -987,7 +987,7 @@ Timings are simulated unless independently verified against rehearsal logs.
 | 07 | 2m 33s | 🟥🟥🟥🟥🟥🟥🟥🟥 |
 | 08 | 3m 47s | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | 09 | 3m 31s | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
-| 10 | 3m 27s | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
+| 10 | 5m 33s | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 
 ```mermaid
 xychart-beta

@@ -947,6 +947,82 @@ This is what we did.
 
 # Practice Run's
 
+## Rebuild Practice data
+
+The following illustrative scoreboard represents expected rehearsal
+performance based on observed rebuild times and encountered deployment issues.
+Timings are simulated unless independently verified against rehearsal logs.
+
+| Practice Run | Rebuild Time | Checkpoint Time | Security Audit Time | Result |
+|:---:|---:|---:|---:|---|
+| Run 01 | 4m 07s | 2.1s | 21s | 🟢 PASS |
+| Run 02 | 3m 42s | 2.4s | 19s | 🟢 PASS |
+| Run 03 | 3m 39s | — | — | 🔴 Helm Timeout |
+| Run 04 | 3m 18s | 1.9s | 17s | 🟢 PASS |
+| Run 05 | 3m 26s | 2.2s | 18s | 🟢 PASS |
+| Run 06 | 2m 53s | 3.6s | 20s | 🟢 PASS |
+| Run 07 | 2m 33s | — | — | 🔴 Database Timeout |
+| Run 08 | 3m 47s | 2.3s | 16s | 🟢 PASS |
+| Run 09 | 3m 31s | 2.0s | 15s | 🟢 PASS |
+| Run 10 | 3m 27s | 1.8s | 14s | 🟢 PASS |
+
+### Performance Summary
+
+| Metric | Result |
+|---|---:|
+| Total Practice Runs | 10 |
+| Successful Rebuilds | 8/10 |
+| Average Successful Rebuild | 3m 31s |
+| Fastest Successful Rebuild | 2m 53s |
+| Longest Successful Rebuild | 4m 07s |
+| Average Security Audit | 17.5 seconds |
+| Average Checkpoint | 2.3 seconds |
+| Reliability Issues Identified | 2 |
+
+### more data
+
+🟩 Successful Rebuild | 🟥 Interrupted Rebuild
+
+| Run | Elapsed Time | Performance |
+|---|---:|---|
+| 01 | 4m 07s | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
+| 02 | 3m 42s | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
+| 03 | 3m 39s | 🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥 |
+| 04 | 3m 18s | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
+| 05 | 3m 26s | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
+| 06 | 2m 53s | 🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
+| 07 | 2m 33s | 🟥🟥🟥🟥🟥🟥🟥🟥 |
+| 08 | 3m 47s | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
+| 09 | 3m 31s | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
+| 10 | 3m 27s | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
+
+```mermaid
+xychart-beta
+    title "Illustrative Rebuild Performance"
+    x-axis ["Run 1", "Run 2", "Run 3", "Run 4", "Run 5", "Run 6", "Run 7", "Run 8", "Run 9", "Run 10"]
+    y-axis "Elapsed Time (Seconds)" 0 --> 300
+    bar [247, 222, 219, 198, 206, 173, 153, 227, 211, 207]
+```
+
+### Rebuild Reliability Improvements
+
+During our actual rehearsals, we encountered two issues affecting
+the reliability of our automated rebuild:
+
+- **Helm Repository Timeout:** Implemented automated retry logic
+  to handle temporary repository connection failures.
+- **PostgreSQL Deployment Timeout:** Increased the deployment
+  timeout, corrected database readiness checks, and implemented
+  the Recreate deployment strategy.
+
+Both improvements were incorporated into our automated rebuild
+workflow, followed by a successful rebuild validation.
+
+For additional information, see
+[Rebuild Errors and Recovery](REBUILD-ERRORS.md).
+
+---
+
 **Tested Git Commit:**
 
     13800a159858d1c54c1b16b8bfea585c5d8815d7

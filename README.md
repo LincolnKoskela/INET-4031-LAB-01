@@ -4,7 +4,7 @@
 
 ### Cybersecurity Governance & Compliance
 
-**Incident Tracking Application | INET 4031 Capstone**
+**Incident Tracking Application**
 
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-k3d-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-Flask-3776AB?style=for-the-badge&logo=python&logoColor=white)
@@ -26,7 +26,7 @@
 
 A Kubernetes-based incident tracking REST API integrating automated deployment, workload hardening, least-privilege access, network segmentation, monitoring, database backups, and compliance evidence collection.
 
-### Recorded Rehearsal Highlights
+### Run highlights
 
 | Automated rebuild | Seeded incidents | RBAC checks | Network isolation | Critical image vulnerabilities |
 | :---: | :---: | :---: | :---: | :---: |
@@ -64,7 +64,7 @@ The application is deployed and verified using the automated rebuild and checkpo
 
 Follow the prerequisites and safety instructions before executing the rebuild or teardown scripts.
 
-## Demonstration Schedule
+## Demo Schedule
 | Step | Demonstration Requirement | Time |
 |---|---|---|
 | 1 | Run Environment CheckPoint | 1 minute |
@@ -165,7 +165,7 @@ RBAC: PASS
 CORE ENVIRONMENT CHECKPOINT: PASS
 ```
 
-**Measured rehearsal runtime:** 2.787 seconds.
+**Practice runtime:** 2.787 seconds.
 
 ---
 
@@ -487,8 +487,8 @@ The `myapp` cluster must no longer appear.
 Other teams' clusters must remain untouched. The exact list
 of other active clusters may vary during the demonstration.
 
-**Measured rehearsal teardown runtime:** 5 seconds,
-excluding confirmation input.
+**Practice runtime:** 5 seconds,
+
 
 ---
 
@@ -535,7 +535,7 @@ monitoring, backups, and compliance validation are integrated
 into the rebuild workflow.
 
 The measured rebuild completed in approximately 2 minutes
-and 53 seconds on the rehearsal VM.
+and 53 seconds ya
 
 The rebuild creates a fresh seeded database rather than
 restoring historical incident records.
@@ -622,12 +622,10 @@ Rebuild workflow completed in 173 seconds.
 Runtime target: PASS
 ```
 
-### Measured Rehearsal Performance
+### Run through practice data
 | Metric | Target | Actual Result |
 |---|---|---|
-| Complete rebuild | 600 seconds or less | 172.643 seconds |
-| Security evidence collection | Under 300 seconds | 20 seconds |
-| Database seed records | 50,000 | 50,000 |
+| Complete rebuild | 4 minutes | 2:53 |
 | Manual rebuild interventions | 0 | 0 |
 
 ---
@@ -934,8 +932,8 @@ All other active teams' clusters remain untouched.
 
 ---
 
-# Demonstration Conclusion
-Team 4 demonstrated the ability to:
+# Conclusion
+This is what we did.
 
 - Validate the health of the original environment.
 - Demonstrate application and cybersecurity functionality.
@@ -947,8 +945,7 @@ Team 4 demonstrated the ability to:
 
 ---
 
-# Rehearsal Validation Results
-**Rehearsal Date:** December 6, 2026
+# Practice Run's
 
 **Tested Git Commit:**
 
@@ -980,20 +977,6 @@ Team 4 demonstrated the ability to:
 | Security evidence validation | PASS |
 | Other teams' clusters preserved | PASS |
 | Final rehearsal teardown | Pending |
-
-## Known Limitations
-- Rehearsal performance benefited from cached Docker layers.
-- A completely cold rebuild on a separate VM remains unverified.
-- The rebuild creates a fresh database with seeded records.
-- Historical database restoration remains untested.
-- Remaining Checkov and kube-score findings require risk review.
-- Prometheus historical metrics are not persisted.
-- The custom Environment CheckPoint must be reconciled with
-  official course checkpoint requirements.
-- Automated backup port-forwarding requires confirmation of
-  compliance with shared VM rules.
-- Ansible and OpenTofu are retained as reference artifacts
-  and are not executed by the shared-VM rebuild workflow.
 
 ## System Architecture
 ![IncidentCommand Architecture](images/appArchitecture.png)

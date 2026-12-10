@@ -88,7 +88,7 @@ rebuild stages.
 - Security evidence validation passed.
 - Environment checkpoint passed.
 
-This recovery approach previously succeeded during rehearsal.
+This recovery approach previously succeeded during team practice.
 
 If recovery fails, proceed to Section 3.
 

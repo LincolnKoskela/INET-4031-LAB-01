@@ -1073,3 +1073,7 @@ Team 4 demonstrated the ability to:
 | Evidence Validation | [validate-evidence.sh](scripts/validate-evidence.sh) |
 | Environment Checkpoint Evidence | [Checkpoint Results](capstone/cybersecurity-governance/ENVIRONMENT-CHECKPOINT.txt) |
 
+
+## Rebuild Troubleshooting
+
+[Rebuild Errors and Recovery](REBUILD-ERRORS.md)

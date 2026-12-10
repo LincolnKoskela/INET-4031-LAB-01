@@ -838,9 +838,8 @@ SECURITY EVIDENCE VALIDATION: PASS
 
 ## 6.5 — Verify Backup Creation
 
-**Objective:** The rebuilt environment successfully reproduces the tested
-application functionality, monitoring infrastructure,
-database backup capability, and cybersecurity controls.
+
+**Objective:** Confirm that the automated rebuild workflow created a new Restic database backup.
 
 No manual security configuration was required after the
 automated rebuild.
@@ -857,8 +856,12 @@ snapshot <snapshot-id> saved
 Database backup completed.
 ```
 
-This confirms that the rebuild workflow successfully created
-a new Restic database backup.
+The rebuilt environment successfully reproduces the tested
+application functionality, monitoring infrastructure,
+database backup capability, and cybersecurity controls.
+
+No manual security configuration was required after the automated rebuild.
+
 
 ---
 

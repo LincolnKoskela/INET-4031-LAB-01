@@ -1084,6 +1084,48 @@ For additional information, see
 
 ---
 
+
+## Final Capstone Deliverables and Team Responsibilities
+
+| Team Member | Scrum Role | Assigned Deliverables |
+|---|---|---|
+| Lincoln | Scrum Master | README, automated rebuild and teardown scripts, REBUILD-GAPS.md, final-sprint-retrospective.md, GitHub Project management |
+| Mohamed | System Admin | Ansible scripts, RUNBOOK.md, TOOL-VERSIONS.txt, requirements.txt, RBAC and NetworkPolicy implementation |
+| Abdikarim | Developer | ARCHITECTURE.md, ADR, application integration, access control policy |
+| Kahiye | Developer | Trivy, Checkov, kube-score, vulnerability remediation, before-and-after scan reports, vulnerability management policy |
+| Mahir | Developer | controls.csv, risk-register.md, Gitleaks report, evidence collection script, change and evidence management policy |
+| Franklin | QA | qa-report-final.md, RBAC and NetworkPolicy test results, independent rebuild verification, security evidence validation |
+
+## Individual Areas of Responsibility
+
+| Team Member | Primary Focus |
+|---|---|
+| Lincoln | Automation, reproducibility, and project management |
+| Mohamed | Infrastructure and system administration |
+| Abdikarim | Architecture and application integration |
+| Kahiye | Vulnerability scanning and remediation |
+| Mahir | Cybersecurity governance and compliance |
+| Franklin | Testing and quality assurance |
+
+## Security Policy Responsibilities
+
+| Policy | Assigned Team Member |
+|---|---|
+| Access Control Policy | Abdikarim |
+| Vulnerability Management Policy | Kahiye |
+| Change and Evidence Management Policy | Mahir |
+
+## Team Collaboration
+
+Each team member is responsible for supporting their assigned
+deliverables, maintaining documentation, and collaborating with
+other team members to ensure the successful implementation,
+validation, and reproducibility of the cybersecurity governance
+and compliance solution.
+
+Individual contributions are reflected in the GitHub commit
+history, pull requests, and Scrum Project tasks.
+
 ## Final Capstone Deliverables
 
 ### Documentation

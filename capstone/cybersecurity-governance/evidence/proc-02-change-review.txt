@@ -1,0 +1,31 @@
+PROC-02 evidence: do changes to main arrive through pull requests?
+Collected: 2026-12-13 20:25 CST
+Repository: LincolnKoskela/INET-4031-LAB-01, branch main @ d18be74
+Expected (written before running): every first-parent commit on main is a pull request merge
+
+$ git rev-list --first-parent --count main
+76
+
+$ git log --first-parent --merges --oneline main | grep -ci "pull request"
+18
+
+$ git log --first-parent --no-merges --oneline main | wc -l
+58
+
+$ git log --first-parent --no-merges --format="%h %ad %an" --date=short main | head -10
+d18be74 2026-12-11 LincolnKoskela
+ecfdeef 2026-12-10 LincolnKoskela
+c03beb4 2026-12-10 LincolnKoskela
+2bf294a 2026-12-10 LincolnKoskela
+2e0c8e4 2026-12-10 LincolnKoskela
+3bfc84a 2026-12-10 LincolnKoskela
+0796cfb 2026-12-10 LincolnKoskela
+d93bd11 2026-12-10 LincolnKoskela
+36bbf64 2026-12-09 LincolnKoskela
+be39d2d 2026-12-06 LincolnKoskela
+
+GitHub UI check: editing main shows "You can't commit to main because it is a protected branch" for a collaborator,
+so protection exists, but the direct commits above show the owner can still push without a PR.
+
+Result: FAIL. Not every change to main arrived through a reviewed pull request.
+Tracked as R06 in risk-register.md.

@@ -832,9 +832,6 @@ SECURITY EVIDENCE VALIDATION: PASS
 
 **Objective:** Confirm that the automated rebuild workflow created a new Restic database backup.
 
-No manual security configuration was required after the
-automated rebuild.
-
 ### Execute
 ```bash
 grep -E 'snapshot .* saved|Database backup completed' \

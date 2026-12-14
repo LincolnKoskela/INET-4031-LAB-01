@@ -16,15 +16,24 @@ Application code, deployment configurations and security evidence.
 - Evidence must not contain exposed credentials.
 
 ## Responsibilities
-Sam Whitfield oversees technical changes and evidence collection.
-Elena Brandt reviews compliance documentation.
+Sam Whitfield (Platform Team lead) owns this policy and approves changes.
+Elena Brandt (Compliance Officer) reviews compliance evidence.
+All engineers and Scrum team members must follow it.
 
-## Related Controls
-REP-01, PROC-01, PROC-02
+## How Compliance Is Checked
+- REP-01: gitleaks full-history scan (`evidence/gitleaks-report.json`)
+- PROC-01: `collect-evidence.sh` writes a timestamped evidence folder
+- PROC-02: PR history check (`evidence/proc-02-change-review.txt`)
+
+Current status: PROC-02 is **Fail**. Main is a protected branch, but
+the repository owner can still push directly without a pull request.
+This is tracked as R06 in the risk register until protection also
+applies to administrators.
 
 ## Exceptions
 Exceptions require documentation in the risk register
 and approval from the risk owner.
 
 ## Review
-Proposed review date: December 10, 2026.
+Last reviewed: December 13, 2026.
+Next review: after protection applies to administrators, or by March 2027.

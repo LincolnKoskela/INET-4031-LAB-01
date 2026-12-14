@@ -2,7 +2,7 @@
 
 Team 4 - The Technologist Masterz
 
-Last updated: December 9, 2026
+Last updated: December 13, 2026
 
 Likelihood and impact are scored from 1 (low) to 5 (high).
 
@@ -17,19 +17,19 @@ Risk score = Likelihood x Impact.
 | R03 | Missing Flask liveness and readiness probes | 3 | 3 | 9 | Sam Whitfield | Implemented and validated health probes | Mitigated |
 | R04 | Excessive Kubernetes permissions introduced by future changes | 2 | 5 | 10 | Sam Whitfield | Repeat RBAC checks after changes | Monitored |
 | R05 | Unauthorized network access following policy changes | 2 | 5 | 10 | Sam Whitfield | Repeat NetworkPolicy tests | Monitored |
-| R06 | Unreviewed changes introduced into production | 3 | 4 | 12 | Sam Whitfield | Verify branch protection and required CI checks | Pending |
+| R06 | Unreviewed changes introduced into production | 4 | 4 | 16 | Sam Whitfield | PROC-02 failed: most commits on main were pushed directly, not merged by PR. Apply branch protection to administrators too (no bypass) and re-run PROC-02 | Open |
 | R07 | Outdated or incomplete compliance evidence | 3 | 4 | 12 | Elena Brandt | Automated timestamped evidence collection and validation | Mitigated |
 | R08 | Application downtime caused by security remediation | 3 | 4 | 12 | Sam Whitfield | Validate rollout and health after remediation | Monitored |
 | R09 | Manifest security misconfigurations | 3 | 4 | 12 | Sam Whitfield | Review scanner findings and remediate or document exceptions | Open |
-| R10 | External repository failure interrupts automated rebuild | 3 | 4 | 12 | TBD | Helm repository retry logic and documented recovery procedures | Mitigated |
-| R11 | Historical application data lost during cluster deletion | 3 | 5 | 15 | TBD | Preserve database dumps and Restic repository outside cluster | Partially mitigated |
-| R12 | Incomplete independent QA or rebuild verification | 3 | 4 | 12 | TBD | Complete independent teammate testing and designated VM validation | Pending |
+| R10 | External repository failure interrupts automated rebuild | 3 | 4 | 12 | Sam Whitfield | Helm repository retry logic and documented recovery procedures | Mitigated |
+| R11 | Historical application data lost during cluster deletion | 3 | 5 | 15 | Sam Whitfield | Preserve database dumps and Restic repository outside cluster | Partially mitigated |
+| R12 | Incomplete independent QA or rebuild verification | 3 | 4 | 12 | Elena Brandt | Complete independent teammate testing and designated VM validation | Pending |
 
 Existing risk scores represent the original assessment.
 Residual risk scores require risk owner review.
 
 Scores for R10 through R12 are preliminary assessments.
-Risk owner assignments for these entries remain pending.
+Risk owners for these entries were assigned on December 13, 2026.
 
 ## Risk Review
 

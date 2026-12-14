@@ -32,3 +32,10 @@ RB07: default get secrets
 no
 RB08: default create pods
 no
+Results Summary:
+
+All eight RBAC permission checks matched their expected results. The flask-app service account was allowed to retrieve and list ConfigMaps while access to secrets, deleting ConfigMaps, and creating pods was denied. The default identity was also denied all three tested actions.
+
+These results demonstrate that the tested Kubernetes identities follow the principle of least privilege within the default namespace.
+
+Overall Result: 8/8 tests passed.

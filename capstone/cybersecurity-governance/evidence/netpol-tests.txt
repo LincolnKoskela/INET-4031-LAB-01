@@ -15,3 +15,16 @@ command terminated with exit code 1
 Exit code: 1
 NP04: Nginx to Flask
 Exit code: 0
+===== RESULTS SUMMARY =====
+
+The NetworkPolicy tests were performed to verify communication between the Flask application, PostgreSQL database, and Nginx.
+
+NP01 successfully established a connection from Flask to PostgreSQL, matching the expected ALLOWED result.
+
+NP02 and NP03 returned exit code 1, matching the expected BLOCKED results.
+
+NP04 returned exit code 0, which is consistent with the expected ALLOWED result.
+
+Overall, the recorded results are consistent with all four expected NetworkPolicy behaviors.
+
+Note: NP04's output does not explicitly display "Connected," so its successful connection should be confirmed against the original test command if possible.
